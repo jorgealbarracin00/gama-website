@@ -16,3 +16,10 @@ test('native and browser availability are independent',()=>{
  assert(html('/support').includes('?action=restore'))
  assert(html('/privacy').includes('GAMA Identity'))
 })
+test('origin-only GAMA Identity callbacks lead into the account flow',()=>{
+ const {redirects}=JSON.parse(readFileSync('.next/routes-manifest.json'))
+ for(const code of ['verify-email','reset-password']){
+  const route=redirects.find(r=>r.source==='/auth/'+code)
+  assert.equal(route.destination,web.web.base+'?action='+code.split('-')[0])
+ }
+})

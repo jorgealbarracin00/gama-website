@@ -12,6 +12,8 @@ test('native and browser availability are independent',()=>{
  const page=html('')
  for(const action of ['play','restore','install'])assert(page.includes(web.web.base+'?action='+action))
  assert.equal(page.includes(web.web.base+'?action=buy'),web.web.sales)
+ assert.equal(page.includes('including applicable tax'),web.web.sales)
+ assert.equal(page.includes('Web account and purchase recovery'),!(web.web.sales||web.web.demo))
  assert.equal(page.includes('apps.apple.com'),!!game.store)
  assert(html('/support').includes('?action=restore'))
  assert(html('/privacy').includes('GAMA Identity'))

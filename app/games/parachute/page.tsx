@@ -20,8 +20,8 @@ export default function Parachute() {
         {game.store && game.availability==="Available Now" && <a href={game.store}>Open the App Store ↗</a>}
         <section className={styles.web} aria-label="Web edition">
           <small>Web &amp; PWA · {webChannel.status}</small>
-          <h2>Play in your browser</h2>
-          <p>{webGame.price} once for the full web game. Restore on another device with the same GAMA account. Apple purchases stay separate.</p>
+          <h2>{webGame.sales || webGame.demo ? "Play in your browser" : "Web account and purchase recovery"}</h2>
+          <p>{webGame.sales && <>{webGame.price} once for the full web game, including applicable tax. </>}Restore with the GAMA account used for the web purchase. Apple purchases stay separate.</p>
           {webGame.classification.mark && <p>{webGame.classification.mark} · {webGame.classification.advice}</p>}
           <div className={styles.links}>
             {webGame.sales && <a className={styles.purchase} href={webGame.base+"?action=buy"}>Buy for {webGame.price}</a>}
@@ -30,7 +30,7 @@ export default function Parachute() {
             <a href={webGame.base+"?action=restore"}>Restore purchase</a>
             {webGame.terms && <a href={webGame.terms}>Terms</a>}
           </div>
-          {!webGame.sales && <p>New web purchases are closed.</p>}
+          {!webGame.sales && <p>New web purchases are currently unavailable.</p>}
         </section>
         <div className={styles.links}>
           {game.video && <a href={game.video}>Watch the trailer on LinkedIn ↗</a>}

@@ -751,6 +751,30 @@
         "technical": "Waiting for Review",
         "url": "",
         "version": "1.0.0"
+      },
+      {
+        "devices": [
+          "Web",
+          "PWA"
+        ],
+        "status": "Coming Soon",
+        "technical": "Release candidate",
+        "url": "",
+        "version": "1.0.0-rc.1",
+        "web": {
+          "sku": "parachute_web_full",
+          "amount": 999,
+          "currency": "AUD",
+          "price": "AUD 9.99",
+          "sales": false,
+          "demo": false,
+          "base": "/games/parachute/play",
+          "classification": {
+            "mark": "",
+            "advice": ""
+          },
+          "terms": ""
+        }
       }
     ],
     "plannedCents": 999,

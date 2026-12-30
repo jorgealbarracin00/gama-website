@@ -1,22 +1,37 @@
 import Image from "next/image"
 import Link from "next/link"
 import { GameInfo } from "@/components/market/Market"
-import { item } from "@/registry"
+import { item, webChannel, webGame } from "@/registry"
 import { pageInfo } from "./content"
 import styles from "./game.module.css"
 
-export const metadata=pageInfo("Parachute: Earn Your Wings | GAMA Games Division","A skydiving simulation for iPhone and iPad. Preview qualifying jumps, freefall and Jumpmaster, and compare the planned free game and full unlock.")
+export const metadata=pageInfo("Parachute: Earn Your Wings | GAMA Games Division","Explore skydiving on the web, iPhone and iPad. Check each edition, restore your web purchase or install the game.")
 export default function Parachute() {
   const game = item("wings")
   return <>
     <GameInfo p={game} />
     <section className={styles.cover}>
       <div>
-        <small>{game.availability} · {game.requirements}</small>
+        <small>{game.requirements} · {game.availability}</small>
         <h1>Parachute<span>Earn Your Wings</span></h1>
         <p>{game.summary}</p>
         <p>{game.difference}</p>
-        <p><strong>{game.price}</strong></p>
+        <p><strong>Apple · {game.price}</strong></p>
+        {game.store && game.availability==="Available Now" && <a href={game.store}>Open the App Store ↗</a>}
+        <section className={styles.web} aria-label="Web edition">
+          <small>Web &amp; PWA · {webChannel.status}</small>
+          <h2>Play in your browser</h2>
+          <p>{webGame.price} once for the full web game. Restore on another device with the same GAMA account. Apple purchases stay separate.</p>
+          {webGame.classification.mark && <p>{webGame.classification.mark} · {webGame.classification.advice}</p>}
+          <div className={styles.links}>
+            {webGame.sales && <a className={styles.purchase} href={webGame.base+"?action=buy"}>Buy for {webGame.price}</a>}
+            <a href={webGame.base+"?action=play"}>Play</a>
+            <a href={webGame.base+"?action=install"}>Install</a>
+            <a href={webGame.base+"?action=restore"}>Restore purchase</a>
+            {webGame.terms && <a href={webGame.terms}>Terms</a>}
+          </div>
+          {!webGame.sales && <p>New web purchases are closed.</p>}
+        </section>
         <div className={styles.links}>
           {game.video && <a href={game.video}>Watch the trailer on LinkedIn ↗</a>}
           <Link href="/games/parachute/support">Game support ↗</Link>
@@ -35,7 +50,7 @@ export default function Parachute() {
     </article>
     <section className={styles.grid}>
       <div><small>Player records</small><h2>Local careers</h2><p>Each national profile has its own progress on this device. Switching back restores that career. Deleting the app removes local records. <Link href="/games/parachute/privacy">How data is stored →</Link></p></div>
-      <div><small>Purchase support</small><h2>Full Game Unlock</h2><p>Restoring an existing purchase checks access with Apple. It does not restore local jump records or award qualifications. <Link href="/games/parachute/support#restore">Restoration instructions →</Link></p></div>
+      <div><small>Purchase support</small><h2>Full Game Unlock</h2><p>Use GAMA to restore the web edition or your Apple Account for iPhone and iPad. It does not restore local jump records or award qualifications. <Link href="/games/parachute/support#restore">Restoration instructions →</Link></p></div>
     </section>
     <article><p>Parachute is an independent entertainment game with no military affiliation. Training, qualifications and certificates are fictional and have no real-world validity.</p></article>
   </>

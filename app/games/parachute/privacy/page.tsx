@@ -5,6 +5,9 @@ export default function Privacy(){
   return <article>
     <small>Parachute · Earn Your Wings</small><h1>Privacy policy</h1>
     <p>Effective 27 December 2026 · Version 1.0 · GAMA Dynamics</p>
+    <p>For web purchases, GAMA Identity authenticates your account. GAMA stores your account identifier and order, payment, country, tax, refund and dispute records to deliver access, prevent duplicate payments, support restoration and meet recordkeeping obligations. Stripe hosts checkout and handles billing details. Card numbers stay with Stripe. Read <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>.</p>
+    <p>The web game stores a browser key, signed offline access, game files and career data locally. Sign out before sharing a device. Clearing browser storage removes the local copy. Your account can restore ownership, but cannot recover a deleted career. Contact <Contact/> about your web records.</p>
+    <h2>Apple edition</h2>
     <p>Parachute: Earn Your Wings is an offline game for iPhone and iPad. You do not need a GAMA account. The game does not send your profile, jump history or gameplay to GAMA Dynamics. It has no advertising, third-party analytics SDKs or cross-app tracking. We do not sell personal information.</p>
     <h2>On your device</h2>
     <p>The game stores your chosen player name, country profiles, training, qualifications, achievements, flight and operation records, settings and equipment preferences in its local storage. This lets you continue playing. A nickname is sufficient. The chosen country is a game setting. We do not request your location.</p>

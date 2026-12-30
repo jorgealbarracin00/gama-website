@@ -34,6 +34,18 @@ for (const p of records) {
   const extra = qr ? ["memberships"] : p.id==="teams" ? ["join","register","enquiry"] : p.plannedCents ? ["plannedCents","poster"] : [];
   assert.deepEqual(Object.keys(p).sort(), [...fields,...extra].sort(),p.id);
   assert.deepEqual(p.channels[0], {devices:p.platforms,status:p.availability,technical:p.technical,url:p.access,version:p.version});
+  if(p.id==="wings"){
+    const channels=p.channels.filter(c=>c.web)
+    assert.equal(channels.length,1)
+    const [channel]=channels,w=channel.web
+    assert.deepEqual(channel.devices,["Web","PWA"])
+    assert.equal(w.base,new URL(p.site).pathname+"/play")
+    assert(Number.isSafeInteger(w.amount) && w.amount>0 && /^[A-Z]{3}$/.test(w.currency))
+    assert.equal(w.price,new Intl.NumberFormat("en-AU",{style:"currency",currency:w.currency,currencyDisplay:"code"}).format(w.amount/100))
+    assert.equal(channel.url,w.sales||w.demo?p.site+"/play":"")
+    assert.equal(channel.status,w.sales||w.demo?"Available Now":"Coming Soon")
+    assert(!w.terms || new URL(w.terms).origin===new URL(p.site).origin)
+  }
   const devices = new Set();
   for(const c of p.channels) {
     assert(c.devices.length && c.status && c.technical);

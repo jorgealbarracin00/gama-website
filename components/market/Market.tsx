@@ -215,8 +215,8 @@ function Platforms({p}: {p:Product}) {
 export function GameInfo({p}: {p:Product}) {
   return <Schema value={{
     "@type":"VideoGame", name:p.name, url:p.site,
-    description:p.summary+" "+p.difference+" "+p.availability+".",
-    gamePlatform:p.platforms, image:home+(p.poster || p.images[2]).src,
+    description:p.summary+" "+p.difference+" "+p.channels.map(c=>c.devices.join(" & ")+" · "+c.status).join(". ")+".",
+    gamePlatform:p.channels.flatMap(c=>c.devices), image:home+(p.poster || p.images[2]).src,
     screenshot:p.images.map(x=>home+x.src),
     publisher:{"@type":"Organization",name:"GAMA Dynamics",url:home},
     ...(p.store && p.availability==="Available Now" ? {downloadUrl:p.store} : {})
@@ -415,7 +415,7 @@ function Soon({ compact = false }: { compact?: boolean }) {
             <span className="badge">{p.availability}</span>
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
-            <strong>{p.requirements}</strong>
+            <strong><Platforms p={p}/></strong>
             {!compact && <><p>{p.difference}</p><p><b>{p.price}</b> {p.conditions}</p></>}
             <div className="resource">
               <a href={p.site}>Explore the game →</a>
@@ -600,7 +600,7 @@ export function Games() {
           {gamesMark}
           <h1>Games & simulations</h1>
           <p>
-            Host Project Party with friends, play DunnyMaster on your own or preview two upcoming iPhone and iPad games.
+            Host Project Party with friends, play DunnyMaster on your own or explore the games available on your device.
           </p>
         </div>
       </div>

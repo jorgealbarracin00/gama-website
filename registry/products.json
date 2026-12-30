@@ -760,7 +760,7 @@
         "status": "Coming Soon",
         "technical": "Release candidate",
         "url": "",
-        "version": "1.0.0-rc.1",
+        "version": "1.0.0",
         "web": {
           "sku": "parachute_web_full",
           "amount": 999,

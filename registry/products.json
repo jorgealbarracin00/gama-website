@@ -757,17 +757,17 @@
           "Web",
           "PWA"
         ],
-        "status": "Coming Soon",
-        "technical": "Release candidate",
-        "url": "",
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://gamadynamics.com.au/games/parachute/play",
         "version": "1.0.0",
         "web": {
           "sku": "parachute_web_full",
           "amount": 999,
           "currency": "AUD",
           "price": "AUD 9.99",
-          "sales": false,
-          "demo": false,
+          "sales": true,
+          "demo": true,
           "base": "/games/parachute/play",
           "classification": {
             "mark": "",

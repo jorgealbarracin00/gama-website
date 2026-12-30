@@ -286,7 +286,7 @@
     "problem": "Learn everyday words with pictures",
     "audience": "Language learners who like short practice sessions",
     "summary": "Start with a picture, hear the word with a local voice and build it from smaller pieces. Revisit difficult words in short quizzes.",
-    "difference": "Practise English, Spanish, French, German, Portuguese, Italian, Mandarin, Japanese, Hindi and Malayalam. The first 100 cards work offline after the browser saves them. Progress stays on this device.",
+    "difference": "Practise English, Spanish, French, German, Portuguese, Italian, Mandarin, Japanese, Hindi and Malayalam. Try the Safari lesson offline once the browser has saved it. Progress stays on this device.",
     "icon": "/collection/kookawise.png",
     "images": [
       {
@@ -309,12 +309,12 @@
     "technical": "Operational",
     "availability": "Available Now",
     "approved": true,
-    "price": "100 cards free",
+    "price": "Free sample lesson",
     "model": "Free",
     "region": "Australia",
     "currency": "",
     "minorUnits": [],
-    "conditions": "No payment required for the starter collection. Available voices depend on your device. The browser may clear offline files. Plus sales have yet to open.",
+    "conditions": "No payment is required for the Safari lesson. Available voices depend on your device. The browser may clear offline files. Plus sales have yet to open.",
     "trialDays": null,
     "site": "https://kookawise.gamadynamics.com.au/",
     "store": "",

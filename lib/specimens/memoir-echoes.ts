@@ -17,7 +17,7 @@ export const memoirEchoes: MemoirSpecimen = {
   mission: 'Capture today for tomorrow.', platforms: ['iPhone', 'iPad'],
   technologySummary: ['SwiftUI / SwiftData', 'CloudKit / CKSyncEngine', 'Permission-based AI assistance'],
   featuredOrder: 2, accent: 'amber',
-  productLink: { url: 'https://memoir.gamadynamics.com', label: 'Explore Memoir Echoes' },
+  productLink: { url: 'https://memoir.gamadynamics.com.au', label: 'Explore Memoir Echoes' },
   question: 'What happens to a story when the person who remembers it disappears?',
   chapters: [
     { id: 'origin', title: 'Origin', heading: 'The things we fail to record.', paragraphs: [
@@ -93,7 +93,7 @@ export const memoirEchoes: MemoirSpecimen = {
       { title: 'Permission before AI', body: 'AI processing sends text to an external service only with consent. Relevant context can include recent Echo summaries and chapter titles.' },
       { title: 'A choice that can change', body: 'AI consent can be withdrawn in Settings. Echoes already saved remain available.' },
       { title: 'Words, not an audio archive', body: 'Audio is used for speech recognition and is not permanently retained. The preserved record is the written Echo, alongside its photographs.' },
-    ], url: 'https://memoir.gamadynamics.com/privacy',
+    ], url: 'https://memoir.gamadynamics.com.au/privacy',
   },
   mutations: [
     { id: '001', numeral: 'I', title: 'The Recorder', summary: 'A thought becomes words that can be kept.', form: 'Spoken memory → transcript', meaning: 'Capture begins with the person’s words. Original audio is not retained.', artwork: scene('capture-desk', 'A microphone and photograph on a writing desk.') },

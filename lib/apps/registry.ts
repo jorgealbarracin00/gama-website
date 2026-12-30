@@ -61,7 +61,7 @@ export const showcaseApps = [
   },
   {
     id: 'grocerymaster',
-    name: 'GroceryMaster',
+    name: 'GroceryMaster NEXT',
     platform: 'ios',
     url: 'https://apps.apple.com/au/app/grocerymaster/id6767196131',
     description: 'One living grocery list. Everyone shopping together.',

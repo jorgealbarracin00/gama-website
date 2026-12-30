@@ -31,6 +31,9 @@ export default function IncubationIndex() {
             >
               Apps
             </Link>
+            <Link href="/#inventory" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 py-2 text-sm text-cyan-100">Full inventory</Link>
+            <Link href="/ideas" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 py-2 text-sm text-cyan-100">Ideas Vault</Link>
+            <Link href="/archive" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 py-2 text-sm text-cyan-100">Legacy and research archive</Link>
           </nav>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-end">
@@ -139,6 +142,7 @@ export default function IncubationIndex() {
           </div></section>)}
         </div>
       </section>
+      <section className="mx-auto max-w-7xl px-6 pb-24"><p className="font-mono text-xs uppercase tracking-widest text-cyan-200">New observation windows / Engineering field files</p><h2 className="mt-5 text-3xl font-semibold text-white">More of the laboratory, behind the glass.</h2><p className="mt-5 max-w-3xl text-base leading-8 text-slate-300">These field files extend the Chamber without assigning new specimen numbers. Each explains a different part of the current GAMA ecosystem.</p><div className="mt-8 grid gap-5 md:grid-cols-3">{[['gama-qa','GAMA QA','Native inspection system','Teach procedures, identify reference regions and keep validation explicit.'],['gama-console','GAMA Console','Native coordination system','Users, organisations, permissions and connected modules, with context.'],['michael','Michael the Serial Hunter','Public web app / PWA','Capture serials, review recognition patterns, group readings and export.']].map(([slug,name,status,body])=><Link key={slug} href={`/incubation/${slug}`} className="rounded-xl border border-cyan-200/20 bg-cyan-950/20 p-6 focus-visible:outline-2 focus-visible:outline-cyan-200"><p className="font-mono text-xs text-cyan-200">{status}</p><h3 className="mt-4 text-xl font-medium">{name}</h3><p className="mt-4 text-base leading-7 text-slate-300">{body}</p><span className="mt-6 inline-block text-sm text-cyan-100 underline underline-offset-4">Open field file</span></Link>)}</div></section>
     </main>
   );
 }

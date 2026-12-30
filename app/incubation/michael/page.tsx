@@ -1,0 +1,3 @@
+import {meta} from '@/components/market/Market';
+export const metadata={...meta('/incubation/michael','Historical record · capture research | GAMA Dynamics','This project record has limited visibility. Explore published products and approved experiments.'),robots:{index:false,follow:true}};
+export default function Historical(){return <main id="system" className="market band"><div className="wrap"><h1>Historical record</h1><p>This project is not open for public access here. Browse <a href="/apps">available products</a> or return to the <a href="/incubation">Living Laboratory</a>.</p></div></main>}

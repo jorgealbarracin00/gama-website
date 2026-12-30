@@ -1,7 +1,4 @@
-
-
-import IncPVDAssistant from "@/components/incubation/Inc_PVDAssistsnt";
-
-export default function PVDIncubationPage() {
-  return <IncPVDAssistant />;
-}
+import type {Metadata} from 'next';
+import Link from 'next/link';
+export const metadata:Metadata={title:'Legacy project archive | GAMA Dynamics',description:'This historical project is outside the active GAMA Dynamics laboratory programme.',alternates:{canonical:'/incubation/pvdassistant'},robots:{index:false,follow:true}};
+export default function LegacyPVDPage(){return <main style={{minHeight:'75vh',background:'#050c14',color:'#e2f2f6',padding:'80px max(24px, calc((100vw - 1000px)/2))'}}><p style={{color:'#9cc1cd',fontSize:'.8rem',letterSpacing:'.15em'}}>GAMA DYNAMICS / LEGACY ARCHIVE</p><h1 style={{fontSize:'clamp(2.5rem,5vw,4.5rem)',lineHeight:1.1,letterSpacing:'-.04em',margin:'30px 0'}}>A historical chapter.</h1><p style={{maxWidth:650,fontSize:'1.1rem',lineHeight:1.9,color:'#a0b7c2'}}>PVD Assistant is a legacy project and is outside the active GAMA Dynamics laboratory programme. This address is retained as a historical reference.</p><div style={{display:'flex',flexWrap:'wrap',gap:25,marginTop:35}}><Link href="/incubation" style={{color:'#a4e5ec',textDecoration:'underline',textUnderlineOffset:5}}>Explore the current Incubation Chamber</Link><Link href="/" style={{color:'#a4e5ec',textDecoration:'underline',textUnderlineOffset:5}}>Return to the laboratory</Link></div></main>}

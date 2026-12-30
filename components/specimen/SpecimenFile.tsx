@@ -104,7 +104,7 @@ export default function SpecimenFile({ specimen }: { specimen: PublicSpecimen })
           <figure className={styles.catalogue}>
             <Artwork artwork={specimen.artwork.catalogue} />
             <figcaption>
-              <div><p className={styles.eyebrow}>The catalogue wall</p><strong>≈ {specimen.catalogue.approximateItemCount.toLocaleString("en-AU")}</strong><p>grocery item definitions / associated assets</p></div>
+              <div><p className={styles.eyebrow}>The catalogue wall</p><strong>Structured</strong><p>grocery definitions / recognisable artwork</p></div>
               <div><p>Names. Aliases. Categories. Visual memory.</p><p className={styles.languages}>{specimen.catalogue.languages.join(" / ")}</p><small>{specimen.catalogue.note}</small></div>
             </figcaption>
           </figure>

@@ -33,6 +33,14 @@ export default function ProductScene({ app, priority = false }: { app: ShowcaseA
   const isBook = app.composition === 'book';
   const headingId = `${app.id}-name`;
 
+  const evidence:Record<string,{src:string;alt:string;width:number;height:number;note:string}>={
+   grocerymaster:{src:'/laboratory/grocerymaster/01-living-list.webp',alt:'Actual GroceryMaster NEXT Living List',width:720,height:1565,note:'Current native application · Demonstration household'},
+   tara:{src:'/specimens/tara/captures/iphone-01-today.png',alt:'Actual TARA Today interface',width:1206,height:2622,note:'Actual native interface · Specimen archive'},
+   memoirechoes:{src:'/specimens/memoir-echoes/captures/memoir-reading-ipad.webp',alt:'Actual Memoir Echoes reading interface',width:1600,height:1112,note:'Actual native interface · Specimen archive'},
+   cashcast:{src:'/laboratory/cashcast/future-pwa.webp',alt:'Actual approved CashCast PWA FUTURE interface with fictional data',width:1440,height:900,note:'Approved PWA interface · Fictional review data'},
+  };
+  const capture=evidence[app.id];
+  if(capture)return <article className={`${styles.scene} ${styles.realScene} ${app.platform==='web'?styles.webScene:''}`} aria-labelledby={headingId} data-app={app.id} data-composition={app.composition}><figure className={styles.realCapture}><Image src={capture.src} alt={capture.alt} fill sizes="(max-width:600px) 90vw, 500px" preload={priority}/></figure><div className={styles.realCopy}><h3 id={headingId}>{app.name}</h3><p>{app.description}</p><small>{capture.note}</small><div className={styles.scanRow}><Image className={styles.qr} src={getShowcaseQrPath(app)} alt={`Scan to open ${app.name}`} width={196} height={196} unoptimized data-app-qr={app.id}/><DirectAction app={app}/></div></div></article>;
   return (
     <article
       className={`${styles.scene} ${styles[app.id]} ${app.platform === 'web' ? styles.webScene : ''} ${isBook ? styles.bookScene : ''}`}

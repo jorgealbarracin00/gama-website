@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import HomeSheet from "./HomeSheet";
+
 import HomeMobile from "./HomeMobile";
 import { getSpecimenCard, listSpecimens } from "@/lib/specimens/registry";
 
@@ -139,7 +139,7 @@ export default function Home() {
 
       <div className="hidden md:block">
     <section
-      className="relative h-screen overflow-hidden bg-[#050b16] text-white"
+      className="relative min-h-[660px] h-[92svh] overflow-hidden bg-[#050b16] text-white"
       style={{
         backgroundImage: "url('/backgrounds/home-hero-hd.png')",
         backgroundSize: "cover",
@@ -199,8 +199,9 @@ export default function Home() {
             </p>
 
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/78 md:text-sm xl:text-base">
-              Digital systems grown, tested, and deployed for real life.
+              Ideas become experiments. Experiments become useful systems.
             </p>
+            <a href="#inventory" className="mt-7 inline-flex rounded border border-cyan-200/50 bg-cyan-200/15 px-5 py-3 text-sm text-cyan-100 hover:bg-cyan-200/20">Browse the full inventory</a><p className="mt-3 text-xs leading-6 text-white/70">The carousel is a selection. Every product, specimen and legacy record is in the index below.</p><a href="#laboratory" className="mt-3 inline-flex rounded border border-cyan-200/40 bg-cyan-200/10 px-5 py-3 text-sm text-cyan-100 hover:bg-cyan-200/20">Step inside the laboratory</a>
           </div>
 
           <div className="flex h-full w-full flex-col items-center justify-center">
@@ -415,13 +416,6 @@ export default function Home() {
       </div>
     </section>
 
-    <HomeSheet
-      selectedSpecimen={selectedSpecimen}
-      selectPrevious={selectPrevious}
-      selectNext={selectNext}
-      canGoLeft={canGoLeft}
-      canGoRight={canGoRight}
-    />
       </div>
     </>
   );

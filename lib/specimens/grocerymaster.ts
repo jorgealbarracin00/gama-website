@@ -11,8 +11,8 @@ export const grocerymaster: PublicSpecimen = {
   epithet: "The household organism",
   type: "app",
   status: "deployed",
-  statusLabel: "Shipped / Active evolution",
-  generation: "2.x",
+  statusLabel: "Available on the App Store",
+  generation: "NEXT / 2.x",
   classification: "Household Systems / Shared Grocery Intelligence",
   summary: "A shared household grocery system that keeps track of what the family needs, what it already has, and what it repeatedly buys.",
   narrative: "The family shopping system that grew from chaos, notes and forgotten groceries into one living list.",
@@ -139,9 +139,9 @@ export const grocerymaster: PublicSpecimen = {
   ],
   sceneCaptures: { system: "household", solutions: "pantry" },
   captures: [
-    { id: "list", title: "Living List / iPhone", src: "/GroceryMaster/GroceryMaster1.webp", alt: "Actual GroceryMaster iPhone screenshot showing the Living List.", width: 1206, height: 2622 },
-    { id: "household", title: "Household workspace / iPad", src: "/GroceryMaster/GroceryMaster2.webp", alt: "Actual GroceryMaster iPad screenshot showing the household grocery workspace.", width: 2360, height: 1640 },
-    { id: "pantry", title: "Pantry / iPad", src: "/GroceryMaster/GroceryMaster3.webp", alt: "Actual GroceryMaster iPad screenshot showing the Pantry interface.", width: 1038, height: 810 },
+    { id: "list", title: "Living List / current iPhone UI", src: "/laboratory/grocerymaster/01-living-list.webp", alt: "Actual GroceryMaster v2.0.1 Living List with fictional household data.", width: 720, height: 1565 },
+    { id: "household", title: "Living List workspace / current iPad UI", src: "/laboratory/grocerymaster/ipad-living-list.webp", alt: "Actual GroceryMaster v2.0.1 iPad landscape workspace with fictional household data.", width: 1600, height: 1200 },
+    { id: "pantry", title: "Pantry / current iPhone UI", src: "/laboratory/grocerymaster/03-pantry.webp", alt: "Actual GroceryMaster v2.0.1 Pantry with fictional household data.", width: 720, height: 1565 },
   ],
   evidence: {
     receipt: ["Milk", "Bread", "Something for dinner", "The thing we forgot"],
@@ -150,8 +150,8 @@ export const grocerymaster: PublicSpecimen = {
     testing: "Backed by automated functional and UI testing. Release behaviour is investigated through real device, Sandbox and TestFlight conditions.",
   },
   currentStage: {
-    heading: "Shipped. Still evolving.",
-    body: "Living List, Shopping Mode, Pantry, Buy Again, Groups and catalogue intelligence now belong to one native iPhone and iPad system, with authenticated accounts, subscription entitlements and App Store distribution.",
+    heading: "NEXT is live. The experiment continues.",
+    body: "GroceryMaster replaces the earlier GroceryMaster and is available on the Apple App Store. The Living List, Shopping Mode, Pantry, Buy Again and household sharing belong to the current native iPhone and iPad application.",
   },
   closingLines: ["It was supposed to remember the groceries.", "It ended up teaching us how to build systems."],
 };

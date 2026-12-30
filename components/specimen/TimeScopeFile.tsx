@@ -47,7 +47,7 @@ export default function TimeScopeFile() {
       <div className={styles.wrap}>
         <header className={styles.top}>
           <Link href="/incubation">← GAMA Dynamics / Specimen archive</Link>
-          <span><i aria-hidden="true" />009 / BUILT · IN APP STORE REVIEW</span>
+          <span><i aria-hidden="true" />009 / AVAILABLE ON THE MAC APP STORE</span>
         </header>
 
         <section className={styles.hero}>
@@ -116,7 +116,7 @@ export default function TimeScopeFile() {
             <li><span>03</span><div><h3>Make the record readable.</h3><p>A Summary, selectable Timeline, Activity Journal and clear settings. Native interfaces around one coherent local history.</p></div></li>
             <li><span>04</span><div><h3>Keep the hierarchy honest.</h3><p>App, website and optional recorded metadata. Overlapping observations are handled without turning a deeper view into a larger total.</p></div></li>
           </ol>
-          <div className={styles.releaseState}><div><span className={styles.kicker}>CURRENT STATE / SPECIMEN 009</span><h3>Built.<br /><em>In App Store review.</em></h3></div><div><p>The retained project documents a universal Mac build and 58 passing automated tests. Its native renders use synthetic examples, with no personal activity uploaded.</p><p>App Store Connect shows version 1.0.0 waiting for review on 13 October 2026. Publication of this specimen does not mean Apple has approved the application.</p><a className={styles.cta} href={specimen.productLink.url} target="_blank" rel="noopener noreferrer">Visit the TimeScope website ↗</a></div></div>
+          <div className={styles.releaseState}><div><span className={styles.kicker}>CURRENT STATE / SPECIMEN 009</span><h3>Built.<br /><em>Available for Mac.</em></h3></div><div><p>The retained project documents a universal Mac build and 58 passing automated tests. Its native renders use synthetic examples, with no personal activity uploaded.</p><p>Version 1.0.0 was awaiting review on 13 October 2026. The free app is now available for macOS 14 or later.</p><a className={styles.cta} href={specimen.productLink.url} target="_blank" rel="noopener noreferrer">Visit the TimeScope website ↗</a></div></div>
           <Art artwork={specimen.artwork.final} caption="A little clarity for the hours that matter" />
           <div className={styles.ending}><p className={styles.eyebrow}>GAMA TIMESCOPE / SEE WHERE YOUR TIME GOES.</p><h2>Your day.<br /><em>Made visible.</em></h2><p>A little more awareness.<br />A better conversation.</p><div><a href={specimen.productLink.url} target="_blank" rel="noopener noreferrer">Explore TimeScope ↗</a><Link href="/incubation">Return to the specimen archive →</Link></div></div>
         </section>

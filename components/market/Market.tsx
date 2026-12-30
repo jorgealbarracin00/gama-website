@@ -477,6 +477,9 @@ export function Front() {
           id="numbered-specimens"
         >
           <Shelf list={features} />
+          {available.filter(p=>p.id==="wings" && !p.featured).map(p=>
+            <div key={p.id} className="resource"><a href={p.site}>{p.name} · {p.requirements} →</a></div>
+          )}
         </Section>
       </div>
       <div id="company">

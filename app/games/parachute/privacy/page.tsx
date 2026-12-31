@@ -1,8 +1,9 @@
+import styles from "../game.module.css"
 import Link from "next/link"
 import { Contact, pageInfo } from "../content"
 export const metadata=pageInfo("Privacy policy | Parachute: Earn Your Wings","How Parachute stores careers, uses optional permissions and checks purchases with Apple.","/privacy")
 export default function Privacy(){
-  return <article>
+  return <article className={styles.privacy}>
     <small>Parachute · Earn Your Wings</small><h1>Privacy policy</h1>
     <p>Effective 27 December 2026 · Version 1.0 · GAMA Dynamics</p>
     <p>For web purchases, GAMA Identity authenticates your account. GAMA stores your account identifier and order, payment, country, tax, refund and dispute records to deliver access, prevent duplicate payments, support restoration and meet recordkeeping obligations. Stripe hosts checkout and handles billing details. Card numbers stay with Stripe. Read <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>.</p>

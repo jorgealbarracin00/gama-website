@@ -4,7 +4,9 @@ import {
   available,
   features,
   item,
-  upcoming,
+  liveDevices,
+  webGame,
+  webChannel,
   contact,
   home,
   histories,
@@ -142,6 +144,7 @@ export function Bottom() {
           <Link prefetch={false} href="/#company">Company</Link>
           <a href="/software/teams">GAMA Teams</a>
           <a href="/security">Security</a>
+          <Link prefetch={false} href="/#interfaces">Films</Link>
           <a href="/support#legal">Privacy & terms</a>
           <a href="/incubation#journal">Journal</a>
           <a href={contact}>Contact</a>
@@ -171,21 +174,23 @@ function Capsule({ p }: { p: Product }) {
     </a>
   );
 }
-function Stage() {
-  return (
-    <div className="stage">
-      {[features[1], features[0], features[2]].filter(Boolean).map((p) => (
-        <Capsule p={p} key={p.id} />
-      ))}
-    </div>
-  );
+function Crew() {
+  return <div className="orbit" aria-hidden="true">
+    <i /><i />
+    <img src="/collection/crew.webp" width="1136" height="852" fetchPriority="high" alt="" />
+  </div>;
 }
+
 function CTA({ p }: { p: Product }) {
-  return p.access ? (
-    <a className="go" aria-label={p.action + " · " + p.name} href={p.access}>
+  return <>
+    {p.access && <a className="go" aria-label={p.action + " · " + p.name} href={p.access}>
       {p.action} <span aria-hidden>↗</span>
-    </a>
-  ) : null;
+    </a>}
+    {p.store && p.store !== p.access &&
+      <a className="store" href={p.store} aria-label={"App Store · " + p.name}>App Store ↗</a>}
+    {p.id === "wings" && webChannel.status === "Available Now" &&
+      <a className="store" href={webChannel.url}>Play on web ↗</a>}
+  </>;
 }
 function Shots({ p }: { p: Product }) {
   return (
@@ -205,18 +210,23 @@ function Shots({ p }: { p: Product }) {
   );
 }
 function Film({p}: {p:Product}) {
-  return p.video ? <a href={p.video}>Watch {p.name} on LinkedIn ↗</a> : null;
+  return p.video ? <a href={p.video} aria-label={"Watch on LinkedIn · "+p.name}>Watch on LinkedIn <span aria-hidden="true">↗</span></a> : null;
 }
 function Platforms({p}: {p:Product}) {
-  return p.channels.length === 1 ? <span>{p.requirements}</span> : <>
-    {p.channels.map(c => <span key={c.devices.join()}>{c.devices.join(" & ")} · {c.status}</span>)}
+  return <>
+    <span>{p.requirements}</span>
+    {p.channels.slice(1).map(c => c.status !== "Available Now"
+      ? <span key={c.devices.join()}>{c.devices.join(" & ")} · {c.status}</span>
+      : null)}
+    {p.id==="wings" && webChannel.status==="Available Now" &&
+      <span>Web &amp; PWA · {webGame.demo && "Free basic jumps"}{webGame.sales && " · "+webGame.price+" once"}. Separate from Apple.</span>}
   </>;
 }
 export function GameInfo({p}: {p:Product}) {
   return <Schema value={{
     "@type":"VideoGame", name:p.name, url:p.site,
     description:p.summary+" "+p.difference+" "+p.channels.map(c=>c.devices.join(" & ")+" · "+c.status).join(". ")+".",
-    gamePlatform:p.channels.flatMap(c=>c.devices), image:home+(p.poster || p.images[2]).src,
+    gamePlatform:liveDevices(p), image:home+(p.poster || p.images[0]).src,
     screenshot:p.images.map(x=>home+x.src),
     publisher:{"@type":"Organization",name:"GAMA Dynamics",url:home},
     ...(p.store && p.availability==="Available Now" ? {downloadUrl:p.store} : {})
@@ -241,7 +251,7 @@ function Panel({ p }: { p: Product }) {
             : p.audience.charAt(0).toLowerCase() + p.audience.slice(1)}
           .
         </p>
-        <p>{p.difference}</p>
+        <p className="distinction">{p.difference}</p>
         <Shots p={p} />
         <p>{p.conditions}</p>
         {p.memberships && (
@@ -268,14 +278,12 @@ function Panel({ p }: { p: Product }) {
           </p>
         )}
         <div className="resource">
-          <CTA p={p} />
           {p.site !== p.access && (
             <a href={p.site}>
               {p.id === "qr" ? "Explore the Studios" : "Product website"}
             </a>
           )}
           {p.id === "cash" && <><a href={planner}>Free planner</a><a href={p.signIn}>Email sign-in</a></>}
-          <Film p={p} />
           {p.terms && p.terms!==p.privacy && !p.memberships && <a href={p.terms}>Terms</a>}
           <a href={p.support}>Support</a>
           {p.privacy && <a href={p.privacy}>{p.terms===p.privacy ? "Terms & privacy" : "Privacy"}</a>}
@@ -284,28 +292,43 @@ function Panel({ p }: { p: Product }) {
     </details>
   );
 }
-function Card({ p }: { p: Product }) {
+// Product covers are first-party screenshots, store artwork or in-game scenes.
+const scenes: Record<string, [string,string]> = {
+  tinkerturns: ["/collection/workshop.webp", "Pip with a toy aeroplane in the workshop"],
+  wings: ["/collection/skydive.webp", "Parachutists descending over the hills at dawn"],
+  rocket: ["/games/aussie-rocket-bloke/flight-wide.webp", "Gliding over Mock City at sunset"],
+};
+function Artwork({p}: {p:Product}) {
+  const cover = scenes[p.id] || (["party","fixdocket","cash","qr","gamatimescope"].includes(p.id)
+    ? [thumb(p.images[0].src),p.images[0].alt] : null);
+  return <div className={"product-art art-"+p.id}>
+    {cover ? <img className="scene" src={cover[0]} alt={cover[1]} loading="lazy"/> :
+      p.images.slice(0,3).map(im =>
+        <img key={im.src} src={thumb(im.src)} alt={im.alt} className="device" loading="lazy"/>)}
+    <img className="stamp" src={icon(p)} alt="" loading="lazy" width="60" height="60"/>
+  </div>;
+}
+function Card({ p, game = false }: { p: Product; game?: boolean }) {
   return (
-    <article
-      className="offer"
-      style={hue(p)}
-      id={p.id}
-      data-devices={p.platforms.join(" ")}
-    >
-      <div className="identity">
-        <img src={icon(p)} alt="" width="58" height="58" />
-        <span className="badge">{p.availability}</span>
-      </div>
-      <h3 id={(p.id === "cash" ? "cashcast" : p.id) + "-name"}>{p.name}</h3>
-      <p>{p.summary}</p>
-      <div className="cost">
-        <Platforms p={p} />
-        <strong>{p.price}</strong>
-        {p.id==="party" && <span>One 12-hour pass per group · Eligible regions</span>}
-      </div>
-      <div className="handoff">
-        <CTA p={p} />
-        <Panel p={p} />
+    <article className={"release"+(game?" arcade":"")} style={hue(p)}
+      id={p.id} data-devices={liveDevices(p).join(" ")}>
+      <Artwork p={p}/>
+      <div className="product-copy">
+        <div className="kind">{p.category}</div>
+        <h3 id={(p.id === "cash" ? "cashcast" : p.id) + "-name"}>{p.name}</h3>
+        <p>{p.summary}</p>
+        {game && <p>{p.difference}</p>}
+        <div className="cost">
+          <Platforms p={p} />
+          <strong>{p.id==="wings" && "Apple · "}{p.price}</strong>
+          {p.id==="party" && <span>One 12-hour pass per group · Eligible regions</span>}
+        </div>
+        <div className="handoff"><CTA p={p}/></div>
+        <div className="extras">
+          {(p.id==="wings" || p.id==="rocket") && <a href={p.site}>Game guide →</a>}
+          <Film p={p}/>
+        </div>
+        <Panel p={p}/>
       </div>
     </article>
   );
@@ -313,14 +336,16 @@ function Card({ p }: { p: Product }) {
 function Shelf({
   list,
   filter = false,
+  games = false,
 }: {
   list: Product[];
   filter?: boolean;
+  games?: boolean;
 }) {
   const grid = (
-    <div className="grid-offers">
+    <div className={games ? "arcade-list" : "grid-offers"}>
       {list.map((p) => (
-        <Card p={p} key={p.id} />
+        <Card p={p} key={p.id} game={games} />
       ))}
     </div>
   );
@@ -330,6 +355,8 @@ function Shelf({
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
+      description: p.summary,
+      image: home + p.icon,
       url: p.site || p.access,
     })),
   };
@@ -337,7 +364,7 @@ function Shelf({
     <>
       <Schema value={schema} />
       {filter ? (
-        <Filter options={Array.from(new Set(list.flatMap((p) => p.platforms)))}>
+        <Filter options={Array.from(new Set(list.flatMap(liveDevices)))}>
           {grid}
         </Filter>
       ) : (
@@ -381,7 +408,7 @@ function Business({ full = false }: { full?: boolean }) {
         <p><strong>{t.summary}</strong></p>
         <p>{t.requirements} · {t.conditions}</p>
         <div className="resource">
-          <a className="go" href={t.signIn}>Sign in ↗</a>
+          <a className="go" href={t.signIn}>Try the demo or sign in ↗</a>
           <a href={t.join}>Join by invitation</a>
           {full ? <a href={t.access}>Explore Teams ↗</a> : <a href="/software/teams">How it works →</a>}
         </div>
@@ -399,34 +426,35 @@ function Business({ full = false }: { full?: boolean }) {
     </div>
   );
 }
-function Soon({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="previews">
-      {upcoming.map((p) => (
-        <article key={p.id} id={p.id} style={hue(p)}>
-          <div className="poster">
-            <img
-              loading="lazy"
-              src={thumb((p.poster || p.images[2]).src)}
-              alt={(p.poster || p.images[2]).alt}
-            />
-          </div>
-          <div>
-            <span className="badge">{p.availability}</span>
-            <h3>{p.name}</h3>
-            <p>{p.summary}</p>
-            <strong><Platforms p={p}/></strong>
-            {!compact && <><p>{p.difference}</p><p><b>{p.price}</b> {p.conditions}</p></>}
-            <div className="resource">
-              <a href={p.site}>Explore the game →</a>
-              {!compact && <Film p={p} />}
-            </div>
-          </div>
-          {!compact && <Shots p={p} />}
-        </article>
-      ))}
+const identityFilm = "https://www.linkedin.com/feed/update/urn:li:activity:7543137986549559296/";
+function Films() {
+  const films = ["rocket","wings","party","qr","cash","grocerymaster","memoirechoes"].map(item).filter(p=>p.video);
+  return <Section title="Studio films" id="interfaces">
+    <p className="caption">Watch on LinkedIn · Short films from our founder</p>
+    <div className="films">
+      {films.map(p=><a href={p.video} key={p.id}>
+        <img loading="lazy" src={icon(p)} alt="" width="42" height="42"/>
+        <span>{p.name}</span><b aria-hidden="true">↗</b>
+      </a>)}
+      <a href={identityFilm}><span className="id-icon" aria-hidden="true">ID</span>
+        <span>GAMA Identity</span><b aria-hidden="true">↗</b></a>
     </div>
-  );
+  </Section>;
+}
+function ArchiveGallery() {
+  const studies = [
+    ["SPEC OPS: Infiltration","spec","Mara at the aircraft door","An airborne infiltration exercise from the flight simulator project."],
+    ["Let’s Fight, Mate!","amira","Two fighters in the Sydney boxing study","A movement study with Amira, testing footwork and punches against the Sydney skyline."],
+    ["Living a Life","living","Amira at home on Monday evening","A life simulator about finding time for work, family and rest in a single evening."],
+  ];
+  return <Section title="From the prototype archive" id="paused">
+    <div className="studies">{studies.map(([name,src,alt,copy])=>
+      <article key={src}>
+        <a href={"/collection/"+src+".webp"} aria-label={"View still from "+name}><img loading="lazy" src={"/collection/"+src+".webp"} alt={alt}/></a>
+        <strong>PAUSED DEVELOPMENT</strong>
+        <h3>{name}</h3><p>{copy}</p>
+      </article>)}</div>
+  </Section>;
 }
 function DivisionLinks() {
   return (
@@ -444,31 +472,20 @@ function DivisionLinks() {
 export function Front() {
   return (
     <Frame path="/">
-      <div className="hero">
+      <section className="launch">
         <div className="wrap">
-          <div className="pitch">
-            <h1>
-              Everyday apps.
-              <br />
-              <em>Serious play.</em>
-            </h1>
-            <p>
-              Make a QR code, host a party game or plan your cash flow.
-              Explore software and games from our Australian studio.
-            </p>
+          <div className="intro">
+            <div className="eyebrow">Australian software &amp; games studio</div>
+            <h1>Everyday apps.<br/><em>Serious play.</em></h1>
+            <p>Plan your next payday, document a repair or take to the skies over Mock City. Find an app for your device or play right in your browser.</p>
             <div className="resource">
-              <a className="go" href="/apps">
-                Explore products →
-              </a>
-              <a href="/games">Browse games</a>
+              <a className="go" href="/apps">Explore products →</a>
+              <a className="game-button" href="/games">Play games <span aria-hidden="true">↗</span></a>
             </div>
-            <a className="planner" href={planner}>
-              Try the free fortnightly balance planner ↗
-            </a>
           </div>
-          <Stage />
+          <Crew/>
         </div>
-      </div>
+      </section>
       <div id="inventory">
         <Section
           title="Available now"
@@ -476,10 +493,7 @@ export function Front() {
           label={"View all " + available.length}
           id="numbered-specimens"
         >
-          <Shelf list={features} />
-          {available.filter(p=>p.id==="wings" && !p.featured).map(p=>
-            <div key={p.id} className="resource"><a href={p.site}>{p.name} · {p.requirements} →</a></div>
-          )}
+          <Shelf list={[...features, item("rocket"), item("party"), item("cash")].filter(p => p.availability === "Available Now")} />
         </Section>
       </div>
       <div id="company">
@@ -490,9 +504,7 @@ export function Front() {
       <div className="wrap" id="systems">
         <Business />
       </div>
-      <Section title="Coming Soon to Games" id="interfaces">
-        <Soon compact />
-      </Section>
+      <Films/>
       <div id="laboratory" className="lab-link wrap">
         <div id="evolution">
           <h2>Inside the Living Laboratory</h2>
@@ -502,6 +514,7 @@ export function Front() {
           </p>
           <div className="resource">
             <a href="/incubation">Explore the Lab →</a>
+            <a href={planner}>Free fortnightly balance planner ↗</a>
             <a href={item("wayline").site}>Public Preview · {item("wayline").name} →</a>
           </div>
         </div>
@@ -530,12 +543,12 @@ function CloneUtility() {
       <div>
         <span className="badge">
           <img src="/collection/gama-clone-icon.png" alt="" width="28" height="25" />
-          FREE · Professional utility
+          In Development · Free utility
         </span>
         <h2>GAMA CLONE</h2>
         <p><strong>Clone. Restore. Deploy.</strong></p>
         <p>Copy disks, create and restore images, and verify backups offline.</p>
-        <p>Under validation · Virtual demonstrations available. Downloads are pending hardware and licence checks.</p>
+        <p>In development · Watch the virtual demonstrations. Downloads are pending hardware and licence checks.</p>
         <div className="resource"><a className="go" href={url}>Explore GAMA CLONE ↗</a></div>
       </div>
       <a href={url}><img src="/collection/gama-clone.png" alt="GAMA CLONE in a UEFI virtual machine" loading="lazy" width="1024" height="768" style={{ width: "100%", height: "auto" }} /></a>
@@ -571,19 +584,12 @@ export function Catalogue({ software = false }: { software?: boolean }) {
         <Business />
         <CloneUtility />
       </div>
-      <Section
-        title={software ? "More from the studio" : "Coming Soon to Games"}
-        link="/games"
-        label="Games"
-      >
-        {software ? (
-          <div className="resource">
-            <a href={item("wayline").site}>Public Preview · {item("wayline").name} →</a>
-            <a href="/incubation#experiments">Explore prototypes in the Lab →</a>
-          </div>
-        ) : (
-          <Soon compact />
-        )}
+      <Section title="More from the studio" link="/games" label="Games">
+        <div className="resource">
+          {software && <a href={item("wayline").site}>Public Preview · {item("wayline").name} →</a>}
+          <a href="/incubation#experiments">Explore prototypes →</a>
+          <Link prefetch={false} href="/#interfaces">Watch our short films →</Link>
+        </div>
       </Section>
       {!software && (
         <p className="wrap retailer" id="coco-name">
@@ -598,33 +604,28 @@ export function Catalogue({ software = false }: { software?: boolean }) {
 export function Games() {
   return (
     <Frame path="/games">
-      <div className="game-band">
+      <section className="arcade-intro">
         <div className="wrap">
-          {gamesMark}
-          <h1>Games & simulations</h1>
-          <p>
-            Host Project Party with friends, play DunnyMaster on your own or explore the games available on your device.
-          </p>
-        </div>
-      </div>
-      <Section title="Available Now">
-        <Schema value={{"@type":"ItemList",name:"Games available now",itemListElement:available.filter(p=>p.division==="Games").map((p,i)=>({"@type":"ListItem",position:i+1,name:p.name,url:p.site}))}} />
-        {available
-          .filter((p) => p.division === "Games")
-          .map((p) => (
-            <div className="play" key={p.id}>
-              <Card p={p} />
-              <div>
-                <Shots p={p} />
-                <p>{p.difference}</p><p>{p.conditions}</p>
-                <Film p={p} />
-              </div>
+          <div>
+            {gamesMark}
+            <h1>Pick your game.</h1>
+            <p>Play in the browser or head to the App Store. Choose a platform to see what you can play today.</p>
+            <div className="resource">
+              <a className="go" href={item("tinkerturns").access}>Play TinkerTurns ↗</a>
+              <a href="#games-list">Browse games ↓</a>
             </div>
-          ))}
+          </div>
+          <img src="/collection/workshop.webp" alt="Pip building a toy plane in TinkerTurns" fetchPriority="high" width="1180" height="460"/>
+        </div>
+      </section>
+      <Section title="Available now" id="games-list">
+        <Shelf list={["rocket","wings","tinkerturns","party","dunnymaster"].map(item).filter(p=>p.availability==="Available Now")} filter games/>
       </Section>
-      <Section title="Coming Soon">
-        <Soon />
-      </Section>
+      <div className="lab-link wrap lab-stop">
+        <div><div className="eyebrow">PAUSED DEVELOPMENT</div><h2>Inside the Games Lab</h2><p>See stills from three game prototypes in our archive.</p>
+          <a href="/incubation#paused">Visit the archive →</a></div>
+        <img loading="lazy" src="/collection/living.webp" width="1040" height="480" alt="A life simulator scene with Amira at home on Monday evening"/>
+      </div>
     </Frame>
   );
 }
@@ -685,15 +686,21 @@ export function Lab() {
           </p>
         </div>
       </div>
-      <Section title="Coming soon">
+      <Section title="In the studio">
         <a className="lab-games" href="/games">
           {gamesMark}
           <span>Visit the Games Division →</span>
         </a>
-        <Soon compact />
+        <div className="resource"><a href="#paused">Paused game projects ↓</a><Link prefetch={false} href="/#interfaces">Studio films →</Link></div>
       </Section>
       <Section title="Experiments" id="experiments">
         <div className="experiment">
+          <article>
+            <img loading="lazy" className="shift-icon" src="/collection/nomore.webp" width="64" height="64" alt=""/>
+            <span className="badge">In Development</span>
+            <h3>NoMoreShift</h3>
+            <p>Turn a roster screenshot into a calendar and check which shifts changed. In development for iPhone, iPad and Apple silicon Macs.</p>
+          </article>
           <article>
             <span className="badge">{instructor.availability}</span>
             <h3>{instructor.name}</h3>
@@ -708,6 +715,7 @@ export function Lab() {
           </article>
         </div>
       </Section>
+      <ArchiveGallery/>
       <Section title="Released specimens" link="/apps" label="All products">
         <div className="graduates">
           {Object.entries(histories).map(([slug, k]) => {
@@ -724,6 +732,8 @@ export function Lab() {
         </div>
       </Section>
       <Section title="Innovation Journal" id="journal">
+        <p id="wings"><strong>Parachute: Earn Your Wings</strong> · Australia joins the national profiles. <a href={item("wings").site}>Compare web and Apple editions →</a></p>
+        <p id="rocket"><strong>Aussie Rocket Bloke</strong> · Mock City is open on iPhone and iPad. <a href={item("rocket").site}>Meet TARVIS →</a></p>
         <p id="party"><strong>{item("party").name} · {item("party").availability}</strong>{" "}
           The shared-screen game has moved from pilot to public play. <a href={item("party").site}>Try three games free →</a>
         </p>
@@ -782,11 +792,12 @@ export function Support() {
       </div>
       <Section title="Product help & privacy" id="legal">
         <div className="directory">
-          {[...available, item("teams"), ...upcoming].map((p) => (
+          {[...available, item("teams")].map((p) => (
             <article key={p.id}>
               <h3>{p.name}{p.availability==="Coming Soon" ? " · Coming Soon" : ""}</h3>
               <div className="resource">
                 {p.site && <a href={p.site}>Website</a>}
+                {p.store && <a href={p.store}>App Store</a>}
                 <a href={p.support}>Support</a>
                 <a href={p.privacy}>{p.privacy===p.terms ? "Terms & privacy" : "Privacy"}</a>
                 {p.terms && p.privacy!==p.terms && <a href={p.terms}>Terms</a>}
@@ -807,6 +818,7 @@ export function Support() {
         </p>
         <div className="resource">
           <a href="/security">GAMA Shield & security</a>
+          <a href={identityFilm}>Watch GAMA Identity on LinkedIn ↗</a>
           <a href="/software/teams">GAMA Teams</a>
           <a href={contact}>Contact support</a>
         </div>

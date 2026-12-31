@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bottom } from "@/components/market/Market";
 import "./globals.css";
 import "./market.css";
+import "./studio.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://gamadynamics.com.au"),
   title: "GAMA Dynamics",

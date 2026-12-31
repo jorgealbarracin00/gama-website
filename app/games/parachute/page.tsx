@@ -17,7 +17,7 @@ export default function Parachute() {
         <p>{game.summary}</p>
         <p>{game.difference}</p>
         <p><strong>Apple · {game.price}</strong></p>
-        {game.store && game.availability==="Available Now" && <a href={game.store}>Open the App Store ↗</a>}
+        {game.store && game.availability==="Available Now" && <a className={styles.apple} href={game.store}>Open the App Store ↗</a>}
         <section className={styles.web} aria-label="Web edition">
           <small>Web &amp; PWA · {webChannel.status}</small>
           <h2>{webGame.sales || webGame.demo ? "Play in your browser" : "Web account and purchase recovery"}</h2>
@@ -25,7 +25,7 @@ export default function Parachute() {
           {webGame.classification.mark && <p>{webGame.classification.mark} · {webGame.classification.advice}</p>}
           <div className={styles.links}>
             {webGame.sales && <a className={styles.purchase} href={webGame.base+"?action=buy"}>Buy for {webGame.price}</a>}
-            <a href={webGame.base+"?action=play"}>Play</a>
+            <a href={webGame.base+"?action=play"}>{webGame.demo ? "Play Basic free" : "Play"}</a>
             <a href={webGame.base+"?action=install"}>Install</a>
             <a href={webGame.base+"?action=restore"}>Restore purchase</a>
             {webGame.terms && <a href={webGame.terms}>Terms</a>}

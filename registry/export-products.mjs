@@ -31,7 +31,7 @@ const fields =
 for (const p of records) {
   assert.equal(p.approved, true);
   const qr = p.id === "qr";
-  const extra = qr ? ["memberships"] : p.id==="teams" ? ["join","register","enquiry"] : p.plannedCents ? ["plannedCents","poster"] : [];
+  const extra = qr ? ["memberships"] : p.id==="teams" ? ["join","register","enquiry"] : p.poster ? ["poster"] : [];
   assert.deepEqual(Object.keys(p).sort(), [...fields,...extra].sort(),p.id);
   assert.deepEqual(p.channels[0], {devices:p.platforms,status:p.availability,technical:p.technical,url:p.access,version:p.version});
   if(p.id==="wings"){
@@ -56,13 +56,15 @@ for (const p of records) {
     if (/review|submitted|approved/i.test(c.technical)) assert(!c.url && c.status==="Coming Soon");
   }
   if(p.video) assert(/^https:\/\/www\.linkedin\.com\/(posts|feed\/update)\/[a-zA-Z0-9:_-]+\/$/.test(p.video));
-  if(p.plannedCents) assert(p.availability==="Coming Soon" && p.price.includes("A$"+(p.plannedCents/100).toFixed(2)) && !p.store && !p.access);
+  for (const c of p.channels.filter(c=>c.url)) {
+    assert(c.url===p.access || c.url===p.store || c.web && c.url===p.site+"/play");
+  }
   if(p.id==="teams") assert(p.price==="Free" && p.availability==="Business Solutions" && p.join && p.enquiry);
   if(p.id==="party") assert(p.site==="https://party.gamadynamics.com.au/" && p.site===p.access);
   if (qr) {
     assert.equal(p.currency, "AUD");
     assert.deepEqual(p.platforms, ["Web"]);
-    assert(!p.store && p.access === "https://qrbang.gamadynamics.com.au/");
+    assert(p.store && p.access === "https://qrbang.gamadynamics.com.au/");
     const tiers = p.memberships;
     assert.deepEqual(tiers.map(x => x.name), ["Free","Mini","Personal","Plus","Business"]);
     assert.deepEqual(tiers.map(x => x.monthly), [0, ...p.minorUnits]);
@@ -127,7 +129,7 @@ for (const p of records) {
   );
   if (p.store)
     assert(
-      p.store === p.access &&
+      p.channels.some(c => c.technical === "Published" && c.url === p.store) &&
         p.store.startsWith("https://apps.apple.com/au/app/"),
     );
   assert.deepEqual(
@@ -170,7 +172,7 @@ for (const p of records) {
           }[p.id] || "UtilitiesApplication",
     operatingSystem: p.requirements,
     description: p.summary + " " + p.difference,
-    ...(p.store ? { downloadUrl: p.store, softwareVersion: p.version } : {}),
+    ...(p.store ? { downloadUrl: p.store, softwareVersion: p.channels.find(c=>c.url===p.store).version } : {}),
     ...(p.model === "Free"
       ? {
           offers: {

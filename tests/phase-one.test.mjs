@@ -8,8 +8,8 @@ const html = (slug) =>
 const now = records.filter((p) => p.availability === "Available Now");
 test("registry validation and commercial scope", () => {
   execFileSync(process.execPath, ["registry/export-products.mjs"]);
-  assert.equal(now.length, 9);
-  assert.equal(now.filter((p) => p.store).length, 6);
+  assert.equal(now.length, 14);
+  assert.equal(now.filter((p) => p.store).length, 9);
   const t = records.find((p) => p.id === "teams");
   assert.equal(t.technical, "Operational");
   assert.equal(t.availability,"Business Solutions");
@@ -89,7 +89,7 @@ test("client chunks carry no reserved projects", () => {
     );
   }
 });
-test("released web memberships and unpublished native builds stay separate", () => {
+test("QR web memberships and its published app remain accessible", () => {
   const qr = records.find(p => p.id === "qr");
   assert.deepEqual(qr.memberships.map(t => t.monthly), [0,199,399,799,1999]);
   assert.deepEqual(qr.memberships.map(t => t.dynamic), [0,2,10,40,150]);
@@ -97,7 +97,8 @@ test("released web memberships and unpublished native builds stay separate", () 
     const body = html(path).split("<script>self.__next_f")[0];
     for (const plan of qr.memberships) assert(body.includes(plan.name));
     assert(body.includes("about.html#plans"));
-    assert(!/6852313941|6852587434|6829224503/.test(body));
+    assert(body.includes(qr.store));
+    assert(!/6829224503|6854174261|6854123873|6854034529/.test(body));
   }
 });
 test("game information, legal pages, restore target and exact Games artwork", () => {
@@ -115,13 +116,13 @@ test("game information, legal pages, restore target and exact Games artwork", ()
 test("platform-specific discovery, publication boundaries and release links",()=>{
   const party=records.find(p=>p.id==="party"),qr=records.find(p=>p.id==="qr");
   assert.deepEqual(party.minorUnits,[1490,1990]);
-  assert.deepEqual(qr.channels.map(c=>c.status),["Available Now","Coming Soon"]);
-  assert.equal(qr.channels[1].url,"");
+  assert.deepEqual(qr.channels.map(c=>c.status),["Available Now","Available Now"]);
+  assert.equal(qr.channels[1].url,qr.store);
   for(const path of ["","apps","games","incubation","software","software/teams","support"]){
     const h=html(path);
-    assert.doesNotMatch(h,/GAMA Console|6852956696|6852313941|6852587434|6829224503|party-pilot/);
+    assert.doesNotMatch(h,/GAMA Console|6854174261|6854123873|6854034529|6829224503|party-pilot/);
   }
-  for(const path of ["","apps","games"]){
+  for(const path of ["apps","games"]){
     const h=html(path);
     for(const p of records.filter(p=>p.availability==="Coming Soon")){
       assert(!p.access && !p.store && h.includes(p.name) && h.includes(p.site));
@@ -130,9 +131,42 @@ test("platform-specific discovery, publication boundaries and release links",()=
   }
   for(const path of ["games/parachute","games/aussie-rocket-bloke"]){
     assert.match(html(path),/VideoGame/);
-    assert.doesNotMatch(html(path),/downloadUrl|apps.apple.com/);
+    assert.match(html(path),/downloadUrl/);
+    assert(html(path).includes(path.endsWith("parachute")?"6852587434":"6852956696"));
   }
   assert(!html("incubation/cashcast").includes("GAMA Console"));
   assert(html("incubation/gama-console").includes("noindex"));
   assert(!read(".next/server/app/sitemap.xml.body","utf8").includes("gama-console"));
+});
+
+test("published native channels and live browser channels have independent routes",()=>{
+  const apps=html("apps").split("<script>self.__next_f")[0];
+  for(const p of now) {
+    for(const channel of p.channels) {
+      if(channel.status==="Available Now") assert(apps.includes('href="'+channel.url+'"'),p.id);
+      else assert.equal(channel.url,"");
+    }
+  }
+  for(const id of ["kookawise","tinkerturns","fixdocket"]){
+    const p=now.find(r=>r.id===id);
+    assert.equal(p.store,"");
+    assert.equal(p.channels[1].status,"Coming Soon");
+    const tag=apps.match(new RegExp('<article [^>]*id="'+id+'"[^>]*>'))[0];
+    assert(tag.includes('data-devices="Web"'));
+  }
+  assert.match(apps,/data-devices="iPhone iPad Web PWA"/);
+  assert.match(apps,/data-devices="Web iPhone iPad"/);
+  for(const id of ["rocket","wings","tinkerturns","party","dunnymaster"]){
+    assert(html("games").includes('id="'+id+'"'));
+  }
+});
+test("the studio links to eight films and keeps archived concepts out of the shop",()=>{
+  const front=html("").split("<script>self.__next_f")[0];
+  assert.equal(new Set(front.match(/urn:li:activity:[0-9]+/g)).size,8);
+  assert.doesNotMatch(front,/<video|<iframe/);
+  const lab=html("incubation").split("<script>self.__next_f")[0];
+  assert.equal((lab.match(/PAUSED DEVELOPMENT/g)||[]).length,3);
+  for(const page of ["","apps","software","games"]){
+    assert.doesNotMatch(html(page),/SPEC OPS|Fight, Mate|Living a Life/);
+  }
 });

@@ -6,17 +6,12 @@ export const products = entries.filter((p) => p.approved === true);
 export const webChannel = entries.find(p=>p.id==="wings")!.channels.find(c=>"web" in c && c.web)!
 type WebOffer={sku:string,amount:number,currency:string,price:string,sales:boolean,demo:boolean,base:string,classification:{mark:string,advice:string},terms:string}
 export const webGame = (webChannel as typeof webChannel & {web: WebOffer}).web
-function storefront(p:Product):Product {
-  if(p.id!=="wings" || webChannel.status!=="Available Now")return p
-  return {...p,availability:webChannel.status,technical:webChannel.technical,platforms:p.channels.flatMap(c=>c.devices),
-    requirements:"Web & PWA",price:webGame.price+" once on the web",conditions:"Web access follows your GAMA account. Apple purchases are separate.",
-    action:"Web game & purchases",access:p.site}
-}
-const displayed = products.map(storefront)
-export const available = displayed.filter(
+export const liveDevices = (p: Product) =>
+  p.channels.filter(c => c.status === "Available Now").flatMap(c => c.devices);
+export const available = products.filter(
   (p) => p.availability === "Available Now",
 );
-export const upcoming = displayed.filter(
+export const upcoming = products.filter(
   (p) => p.availability === "Coming Soon",
 );
 export const features = available

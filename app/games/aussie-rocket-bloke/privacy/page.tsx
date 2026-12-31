@@ -1,7 +1,8 @@
+import styles from "../city.module.css"
 import {meta} from "@/components/market/Market"
 export const metadata=meta("/games/aussie-rocket-bloke/privacy","Aussie Rocket Bloke privacy | GAMA Dynamics","How local game progress, Apple purchases and optional support messages are handled.")
 export default function Privacy() {
-  return <article>
+  return <article className={styles.privacy}>
     <small>Aussie Rocket Bloke · 28 December 2026</small><h1>Privacy policy</h1>
     <p>This policy covers the Aussie Rocket Bloke game for iPhone and iPad, provided by GAMA Dynamics in Australia.</p>
     <h2>On your device</h2>

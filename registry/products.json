@@ -1,5 +1,473 @@
 [
   {
+    "id": "tinkerturns",
+    "name": "TinkerTurns",
+    "division": "Games",
+    "category": "Turn-based puzzle",
+    "problem": "Meet the workshop deadlines",
+    "audience": "Puzzle players who like planning ahead",
+    "summary": "Help Pip build toy planes, ducks and trains. Pick two different tools each turn and deliver every order on time.",
+    "difference": "Take as long as you like to think. The clock only advances when you run a turn. Undo a move or ask for a hint if you get stuck.",
+    "icon": "/collection/tinkerturns.webp",
+    "images": [
+      {
+        "src": "/collection/pip-play.webp",
+        "alt": "The first three toy orders in the browser"
+      },
+      {
+        "src": "/collection/pip-orders.webp",
+        "alt": "Workshop tools and delivery deadlines"
+      },
+      {
+        "src": "/collection/tinker-map.webp",
+        "alt": "Choosing a workshop day"
+      }
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "requirements": "Web",
+    "technical": "Operational",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "Days 1–8 free · A$7.99 once for days 9–40",
+    "model": "Free play and one-time web unlock",
+    "region": "Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      799
+    ],
+    "conditions": "Replay workshop days 1–8 free as a guest. The optional Australian web unlock follows your GAMA account. Stars and progress stay in this browser.",
+    "trialDays": null,
+    "site": "https://tinkerturns.gamadynamics.com.au/",
+    "store": "",
+    "access": "https://tinkerturns.gamadynamics.com.au/",
+    "action": "Play free",
+    "signIn": "",
+    "support": "https://tinkerturns.gamadynamics.com.au/support",
+    "privacy": "https://tinkerturns.gamadynamics.com.au/privacy",
+    "terms": "https://tinkerturns.gamadynamics.com.au/terms",
+    "featured": 1,
+    "color": "#00605b",
+    "version": "",
+    "evidence": "https://tinkerturns.gamadynamics.com.au/support",
+    "checked": "2026-12-31",
+    "video": "",
+    "channels": [
+      {
+        "devices": [
+          "Web"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://tinkerturns.gamadynamics.com.au/",
+        "version": ""
+      },
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Coming Soon",
+        "technical": "In Development",
+        "url": "",
+        "version": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "fixdocket",
+    "name": "FixDocket",
+    "division": "Software",
+    "category": "Photo reports",
+    "problem": "Document repairs from first visit to sign-off",
+    "audience": "Property managers, inspectors and tradespeople",
+    "summary": "Compare before and after photos side by side and turn a list of repairs into a PDF report.",
+    "difference": "Pro lets you send a private photo request to a worker. Their reply goes back to the issue you selected.",
+    "icon": "/collection/fixdocket.webp",
+    "images": [
+      {
+        "src": "/collection/fix-compare.webp",
+        "alt": "The same balcony tile before and after repair"
+      },
+      {
+        "src": "/collection/fix-issue.webp",
+        "alt": "Adding evidence to a repair"
+      },
+      {
+        "src": "/collection/fix-reply.webp",
+        "alt": "A worker selecting a repair photo"
+      }
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "requirements": "Web",
+    "technical": "Operational",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "2 free PDFs · Pro A$11.99/month or A$119.99/year",
+    "model": "Free reports and subscription",
+    "region": "Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      1199,
+      11999
+    ],
+    "conditions": "Two different personal PDF reports are free. Pro renews until cancelled. Projects stay in this browser. Export a backup before switching devices.",
+    "trialDays": null,
+    "site": "https://fixdocket.gamadynamics.com.au/",
+    "store": "",
+    "access": "https://fixdocket.gamadynamics.com.au/",
+    "action": "Start a report",
+    "signIn": "",
+    "support": "https://fixdocket.gamadynamics.com.au/support",
+    "privacy": "https://fixdocket.gamadynamics.com.au/privacy",
+    "terms": "",
+    "featured": 2,
+    "color": "#006856",
+    "version": "1.1.2",
+    "evidence": "https://fixdocket.gamadynamics.com.au/support",
+    "checked": "2026-12-31",
+    "video": "",
+    "channels": [
+      {
+        "devices": [
+          "Web"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://fixdocket.gamadynamics.com.au/",
+        "version": "1.1.2"
+      },
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Coming Soon",
+        "technical": "In Development",
+        "url": "",
+        "version": "1.1.2"
+      }
+    ]
+  },
+  {
+    "id": "qr",
+    "name": "QR BANG!",
+    "division": "Software",
+    "category": "Creative and dynamic QR codes",
+    "problem": "Keep a printed code useful when content changes",
+    "audience": "Event hosts, creators and small businesses",
+    "summary": "Make a free QR code for a menu, invitation or link. Change where a paid Dynamic code leads after printing.",
+    "difference": "Choose from 350 designs and 300 templates across six Studios. Share a page, event, showcase, contact card or gift. Static codes keep their original content. A Dynamic code lets you edit the destination without reprinting.",
+    "icon": "/collection/qr.svg",
+    "images": [
+      {
+        "src": "/collection/qr-make.jpg",
+        "alt": "QR Studio with a free static code and the Amber Eyes design"
+      },
+      {
+        "src": "/collection/qr-designs.jpg",
+        "alt": "The QR BANG! design gallery with design and art collections"
+      },
+      {
+        "src": "/collection/qr-events.jpg",
+        "alt": "Event Studio for creating a QR invitation and sharing event details"
+      },
+      {
+        "src": "/collection/qr1.png",
+        "alt": "Cherry Crossing static QR code linking to GAMA Dynamics"
+      },
+      {
+        "src": "/collection/qr2.png",
+        "alt": "Sunflower Sky static QR code linking to GAMA Dynamics"
+      },
+      {
+        "src": "/collection/qr3.png",
+        "alt": "Sleepy Koala static QR code linking to GAMA Dynamics"
+      }
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "requirements": "Web · iPhone & iPad 17+",
+    "technical": "Operational",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "Free static codes · Web plans from A$1.99/month",
+    "model": "Free + monthly membership",
+    "region": "Paid web plans in Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      199,
+      399,
+      799,
+      1999
+    ],
+    "conditions": "Static QR codes, PNG downloads and printing are free. Cloud registration is subject to capacity. Paid web plans are available in Australia and renew monthly until cancelled. Prices include GST. On iPhone and iPad, Apple lists Mini at A$1.99, Personal at A$3.99, Plus at A$7.99 and Business at A$19.99.",
+    "trialDays": null,
+    "site": "https://qrbang.gamadynamics.com.au/about.html",
+    "store": "https://apps.apple.com/au/app/qr-bang/id6852313941",
+    "access": "https://qrbang.gamadynamics.com.au/",
+    "action": "Create a free QR",
+    "signIn": "https://qrbang.gamadynamics.com.au/?account=1",
+    "support": "https://qrbang.gamadynamics.com.au/support.html",
+    "privacy": "https://qrbang.gamadynamics.com.au/privacy.html",
+    "terms": "https://qrbang.gamadynamics.com.au/terms.html",
+    "featured": 3,
+    "color": "#7825ff",
+    "version": "",
+    "evidence": "https://qrbang.gamadynamics.com.au/terms.html",
+    "checked": "2026-12-31",
+    "memberships": [
+      {
+        "name": "Free",
+        "visits": 150,
+        "mb": 10,
+        "transfer": 100,
+        "hosted": 2,
+        "dynamic": 0,
+        "api": 1500,
+        "monthly": 0
+      },
+      {
+        "name": "Mini",
+        "visits": 1000,
+        "mb": 50,
+        "transfer": 500,
+        "hosted": 5,
+        "dynamic": 2,
+        "api": 4000,
+        "monthly": 199
+      },
+      {
+        "name": "Personal",
+        "visits": 4000,
+        "mb": 200,
+        "transfer": 2000,
+        "hosted": 20,
+        "dynamic": 10,
+        "api": 10000,
+        "monthly": 399
+      },
+      {
+        "name": "Plus",
+        "visits": 15000,
+        "mb": 750,
+        "transfer": 8000,
+        "hosted": 75,
+        "dynamic": 40,
+        "api": 30000,
+        "monthly": 799
+      },
+      {
+        "name": "Business",
+        "visits": 60000,
+        "mb": 2500,
+        "transfer": 30000,
+        "hosted": 300,
+        "dynamic": 150,
+        "api": 100000,
+        "monthly": 1999
+      }
+    ],
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7542809409949769728/",
+    "channels": [
+      {
+        "devices": [
+          "Web"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://qrbang.gamadynamics.com.au/",
+        "version": ""
+      },
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Available Now",
+        "technical": "Published",
+        "url": "https://apps.apple.com/au/app/qr-bang/id6852313941",
+        "version": "1.0"
+      }
+    ]
+  },
+  {
+    "id": "wings",
+    "name": "Parachute: Earn Your Wings",
+    "division": "Games",
+    "category": "Skydiving simulation",
+    "problem": "Practise your jump",
+    "audience": "Players who enjoy flight and timing challenges",
+    "summary": "Watch for the green light, jump from the aircraft and steer your canopy towards the landing zone.",
+    "difference": "Earn your wings in five qualifying jumps. Choose from six national profiles including Australia, each with its own career. Qualify as Jumpmaster in the full game.",
+    "icon": "/games/parachute/icon.png",
+    "images": [
+      {
+        "src": "/collection/airborne-school.jpg",
+        "alt": "Airborne School and the qualification path"
+      },
+      {
+        "src": "/collection/airborne-freefall.jpg",
+        "alt": "Steering in freefall above a valley"
+      },
+      {
+        "src": "/collection/airborne-flight.jpg",
+        "alt": "Guiding an open canopy over fields"
+      }
+    ],
+    "platforms": [
+      "iPhone",
+      "iPad"
+    ],
+    "requirements": "iPhone & iPad · iOS/iPadOS 18+",
+    "technical": "Published",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "Free basic jumps · A$9.99 full unlock",
+    "model": "Free play and one-time unlock",
+    "region": "Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      999
+    ],
+    "conditions": "Complete Basic Airborne School, make unlimited basic jumps and try a short freefall preview for free. The one-time unlock adds full freefall and advanced scenarios as you qualify.",
+    "trialDays": null,
+    "site": "https://gamadynamics.com.au/games/parachute",
+    "store": "https://apps.apple.com/au/app/parachute-earn-your-wings/id6852587434",
+    "access": "https://apps.apple.com/au/app/parachute-earn-your-wings/id6852587434",
+    "action": "App Store",
+    "signIn": "",
+    "support": "https://gamadynamics.com.au/games/parachute/support",
+    "privacy": "https://gamadynamics.com.au/games/parachute/privacy",
+    "terms": "",
+    "featured": 0,
+    "color": "#1678cc",
+    "version": "1.0.0",
+    "evidence": "https://apps.apple.com/au/app/parachute-earn-your-wings/id6852587434",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7542818087977476096/",
+    "channels": [
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Available Now",
+        "technical": "Published",
+        "url": "https://apps.apple.com/au/app/parachute-earn-your-wings/id6852587434",
+        "version": "1.0.0"
+      },
+      {
+        "devices": [
+          "Web",
+          "PWA"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://gamadynamics.com.au/games/parachute/play",
+        "version": "1.0.0",
+        "web": {
+          "sku": "parachute_web_full",
+          "amount": 999,
+          "currency": "AUD",
+          "price": "AUD 9.99",
+          "sales": true,
+          "demo": true,
+          "base": "/games/parachute/play",
+          "classification": {
+            "mark": "",
+            "advice": ""
+          },
+          "terms": ""
+        }
+      }
+    ],
+    "poster": {
+      "src": "/collection/wings3.jpg",
+      "alt": "Descent over the fields"
+    }
+  },
+  {
+    "id": "rocket",
+    "name": "Aussie Rocket Bloke",
+    "division": "Games",
+    "category": "Comedy adventure",
+    "problem": "Explore Mock City at your own pace",
+    "audience": "Players who enjoy open-ended flight and arcade challenges",
+    "summary": "Glide over Mock City, chase the Golden Ibis and ride an inflatable duck across the harbour.",
+    "difference": "Switch between wings, rockets and a parachute. Take on street missions or stop for an arcade challenge while a meteor approaches the city.",
+    "icon": "/collection/rocket.webp",
+    "images": [
+      {
+        "src": "/games/aussie-rocket-bloke/Duck.jpg",
+        "alt": "Skimming the harbour on the Duck Ski"
+      },
+      {
+        "src": "/games/aussie-rocket-bloke/Live.jpg",
+        "alt": "A mission in Mock City"
+      },
+      {
+        "src": "/games/aussie-rocket-bloke/Flight.png",
+        "alt": "Gliding over Mock City towards the harbour at sunset"
+      },
+      {
+        "src": "/games/aussie-rocket-bloke/Level.jpg",
+        "alt": "An arcade challenge in Mock City"
+      }
+    ],
+    "platforms": [
+      "iPhone",
+      "iPad"
+    ],
+    "requirements": "iPhone & iPad · iOS/iPadOS 18+",
+    "technical": "Published",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "7 days free · A$4.99 to keep playing",
+    "model": "Free trial and one-time unlock",
+    "region": "Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      499
+    ],
+    "conditions": "Activate the trial through Apple. Play pauses after seven days. There is no automatic charge.",
+    "trialDays": 7,
+    "site": "https://gamadynamics.com.au/games/aussie-rocket-bloke",
+    "store": "https://apps.apple.com/au/app/aussie-rocket-bloke/id6852956696",
+    "access": "https://apps.apple.com/au/app/aussie-rocket-bloke/id6852956696",
+    "action": "App Store",
+    "signIn": "",
+    "support": "https://gamadynamics.com.au/games/aussie-rocket-bloke/support",
+    "privacy": "https://gamadynamics.com.au/games/aussie-rocket-bloke/privacy",
+    "terms": "https://gamadynamics.com.au/games/aussie-rocket-bloke/terms",
+    "featured": 0,
+    "color": "#bd420c",
+    "version": "1.0.0",
+    "evidence": "https://apps.apple.com/au/app/aussie-rocket-bloke/id6852956696",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7543838705975906305/",
+    "channels": [
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Available Now",
+        "technical": "Published",
+        "url": "https://apps.apple.com/au/app/aussie-rocket-bloke/id6852956696",
+        "version": "1.0.0"
+      }
+    ],
+    "poster": {
+      "src": "/games/aussie-rocket-bloke/Flight.png",
+      "alt": "Gliding over Mock City towards the harbour at sunset"
+    }
+  },
+  {
     "id": "cash",
     "name": "CashCast GENESIS",
     "division": "Software",
@@ -22,7 +490,7 @@
     "platforms": [
       "Web"
     ],
-    "requirements": "Web · browser",
+    "requirements": "Web",
     "technical": "Operational",
     "availability": "Available Now",
     "approved": true,
@@ -44,12 +512,12 @@
     "support": "mailto:support@gamadynamics.com.au",
     "privacy": "https://cashcast.gamadynamics.com.au/privacy",
     "terms": "https://cashcast.gamadynamics.com.au/terms",
-    "featured": 3,
+    "featured": 0,
     "color": "#6843da",
     "version": "",
     "evidence": "https://cashcast.gamadynamics.com.au",
-    "checked": "2026-12-28",
-    "video": "https://www.linkedin.com/posts/jorge-albarracin-latestprofile_cashcastgenesis-gamadynamics-cashflow-ugcPost-7542890864407367680-s51Q/",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7542890939590119424/",
     "channels": [
       {
         "devices": [
@@ -58,6 +526,151 @@
         "status": "Available Now",
         "technical": "Operational",
         "url": "https://cashcast.gamadynamics.com.au/",
+        "version": ""
+      }
+    ]
+  },
+  {
+    "id": "kookawise",
+    "name": "KookaWise",
+    "division": "Software",
+    "category": "Visual language learning",
+    "problem": "Learn everyday words with pictures",
+    "audience": "Language learners who like short practice sessions",
+    "summary": "Practise five words in the free Safari lesson. Match pictures to sounds and test your memory in ten challenges.",
+    "difference": "Practise English, Spanish, French, German, Portuguese, Italian, Mandarin, Japanese, Hindi and Malayalam. Try the Safari lesson offline once the browser has saved it. Progress stays on this device.",
+    "icon": "/collection/kookawise.png",
+    "images": [
+      {
+        "src": "/collection/kookawise-explore.png",
+        "alt": "KookaWise collections on a phone"
+      },
+      {
+        "src": "/collection/kookawise-card.png",
+        "alt": "Tiger vocabulary card with a Spanish translation and example"
+      },
+      {
+        "src": "/collection/kookawise-quiz.png",
+        "alt": "Choose the animal that matches the word tiger"
+      }
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "requirements": "Web · Spanish interface · local voice for audio",
+    "technical": "Operational",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "Free sample lesson",
+    "model": "Free",
+    "region": "Australia",
+    "currency": "",
+    "minorUnits": [],
+    "conditions": "No payment is required for the Safari lesson. Available voices depend on your device. The browser may clear offline files. Plus sales have yet to open.",
+    "trialDays": null,
+    "site": "https://kookawise.gamadynamics.com.au/",
+    "store": "",
+    "access": "https://kookawise.gamadynamics.com.au/",
+    "action": "Try the free lesson",
+    "signIn": "",
+    "support": "https://kookawise.gamadynamics.com.au/support",
+    "privacy": "https://kookawise.gamadynamics.com.au/privacy",
+    "terms": "https://kookawise.gamadynamics.com.au/terms",
+    "featured": 0,
+    "color": "#4e40db",
+    "version": "1.0",
+    "evidence": "https://kookawise.gamadynamics.com.au/",
+    "checked": "2026-12-31",
+    "video": "",
+    "channels": [
+      {
+        "devices": [
+          "Web"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://kookawise.gamadynamics.com.au/",
+        "version": "1.0"
+      },
+      {
+        "devices": [
+          "iPhone",
+          "iPad"
+        ],
+        "status": "Coming Soon",
+        "technical": "In Development",
+        "url": "",
+        "version": "1.0"
+      }
+    ]
+  },
+  {
+    "id": "party",
+    "name": "Project Party",
+    "division": "Games",
+    "category": "Multiplayer party games",
+    "problem": "Turn the TV into a game show",
+    "audience": "Groups of 2–12 adults playing together",
+    "summary": "Play 21 party games on a shared TV. Each player joins on their phone to draw, act or guess.",
+    "difference": "Watch the scores change on TV and see who makes the podium at the Party Awards. Standard uses preset characters. Premium includes one optional AI portrait attempt per guest.",
+    "icon": "/collection/party.svg",
+    "images": [
+      {
+        "src": "/collection/party-show.webp",
+        "alt": "The Project Party cast on the shared screen"
+      },
+      {
+        "src": "/collection/party2.jpg",
+        "alt": "Two players face off in a mime round"
+      },
+      {
+        "src": "/collection/party3.jpg",
+        "alt": "The sketch round podium"
+      },
+      {
+        "src": "/collection/party4.jpg",
+        "alt": "Party awards for the group"
+      }
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "requirements": "Web · TV & phones · 2–12 players · 18+",
+    "technical": "Operational",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "3 games free · Standard A$14.90 or Premium A$19.90",
+    "model": "12-hour event pass",
+    "region": "Eligible locations including Australia",
+    "currency": "AUD",
+    "minorUnits": [
+      1490,
+      1990
+    ],
+    "conditions": "No payment needed for the free games. One Party Pass covers the group for 12 hours from activation, including pauses. No subscription. Game and Premium availability depend on location.",
+    "trialDays": null,
+    "site": "https://party.gamadynamics.com.au/",
+    "store": "",
+    "access": "https://party.gamadynamics.com.au/",
+    "action": "Play 3 games free",
+    "signIn": "",
+    "support": "mailto:support@gamadynamics.com.au",
+    "privacy": "https://party.gamadynamics.com.au/terms",
+    "terms": "https://party.gamadynamics.com.au/terms",
+    "featured": 0,
+    "color": "#9228c5",
+    "version": "",
+    "evidence": "https://party.gamadynamics.com.au/terms",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7543114320763731968/",
+    "channels": [
+      {
+        "devices": [
+          "Web"
+        ],
+        "status": "Available Now",
+        "technical": "Operational",
+        "url": "https://party.gamadynamics.com.au/",
         "version": ""
       }
     ]
@@ -120,8 +733,8 @@
     "color": "#008467",
     "version": "2.0.2",
     "evidence": "https://apps.apple.com/au/app/grocerymaster/id6767196131",
-    "checked": "2026-12-28",
-    "video": "https://www.linkedin.com/posts/jorge-albarracin-latestprofile_grocerymaster-livinglist-gamadynamics-ugcPost-7542880964453191680-p0Wx/",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7542881011085533184/",
     "channels": [
       {
         "devices": [
@@ -132,348 +745,6 @@
         "technical": "Published",
         "url": "https://apps.apple.com/au/app/grocerymaster/id6767196131",
         "version": "2.0.2"
-      }
-    ]
-  },
-  {
-    "id": "qr",
-    "name": "QR BANG!",
-    "division": "Software",
-    "category": "Creative and dynamic QR codes",
-    "problem": "Keep a printed code useful when content changes",
-    "audience": "Event hosts, creators and small businesses",
-    "summary": "Make a free QR code for a menu, invitation or link. Change where a paid Dynamic code leads after printing.",
-    "difference": "Choose from 350 designs and 300 templates across six Studios. Share a page, event, showcase, contact card or gift. Static codes keep their original content. A Dynamic code lets you edit the destination without reprinting.",
-    "icon": "/collection/qr.svg",
-    "images": [
-      {
-        "src": "/collection/qr-make.jpg",
-        "alt": "QR Studio with a free static code and the Amber Eyes design"
-      },
-      {
-        "src": "/collection/qr-designs.jpg",
-        "alt": "The QR BANG! design gallery with design and art collections"
-      },
-      {
-        "src": "/collection/qr-events.jpg",
-        "alt": "Event Studio for creating a QR invitation and sharing event details"
-      },
-      {
-        "src": "/collection/qr1.png",
-        "alt": "Cherry Crossing static QR code linking to GAMA Dynamics"
-      },
-      {
-        "src": "/collection/qr2.png",
-        "alt": "Sunflower Sky static QR code linking to GAMA Dynamics"
-      },
-      {
-        "src": "/collection/qr3.png",
-        "alt": "Sleepy Koala static QR code linking to GAMA Dynamics"
-      }
-    ],
-    "platforms": [
-      "Web"
-    ],
-    "requirements": "Web",
-    "technical": "Operational",
-    "availability": "Available Now",
-    "approved": true,
-    "price": "Free static codes · Plans from A$1.99/month",
-    "model": "Free + monthly membership",
-    "region": "Paid web plans in Australia",
-    "currency": "AUD",
-    "minorUnits": [
-      199,
-      399,
-      799,
-      1999
-    ],
-    "conditions": "Static QR codes, PNG downloads and printing are free. Cloud registration is subject to capacity. Paid web plans are available in Australia and renew monthly until cancelled. Prices include GST.",
-    "trialDays": null,
-    "site": "https://qrbang.gamadynamics.com.au/about.html",
-    "store": "",
-    "access": "https://qrbang.gamadynamics.com.au/",
-    "action": "Create a free QR",
-    "signIn": "https://qrbang.gamadynamics.com.au/?account=1",
-    "support": "https://qrbang.gamadynamics.com.au/support.html",
-    "privacy": "https://qrbang.gamadynamics.com.au/privacy.html",
-    "terms": "https://qrbang.gamadynamics.com.au/terms.html",
-    "featured": 1,
-    "color": "#7825ff",
-    "version": "",
-    "evidence": "https://qrbang.gamadynamics.com.au/terms.html",
-    "checked": "2026-12-28",
-    "memberships": [
-      {
-        "name": "Free",
-        "visits": 150,
-        "mb": 10,
-        "transfer": 100,
-        "hosted": 2,
-        "dynamic": 0,
-        "api": 1500,
-        "monthly": 0
-      },
-      {
-        "name": "Mini",
-        "visits": 1000,
-        "mb": 50,
-        "transfer": 500,
-        "hosted": 5,
-        "dynamic": 2,
-        "api": 4000,
-        "monthly": 199
-      },
-      {
-        "name": "Personal",
-        "visits": 4000,
-        "mb": 200,
-        "transfer": 2000,
-        "hosted": 20,
-        "dynamic": 10,
-        "api": 10000,
-        "monthly": 399
-      },
-      {
-        "name": "Plus",
-        "visits": 15000,
-        "mb": 750,
-        "transfer": 8000,
-        "hosted": 75,
-        "dynamic": 40,
-        "api": 30000,
-        "monthly": 799
-      },
-      {
-        "name": "Business",
-        "visits": 60000,
-        "mb": 2500,
-        "transfer": 30000,
-        "hosted": 300,
-        "dynamic": 150,
-        "api": 100000,
-        "monthly": 1999
-      }
-    ],
-    "video": "https://www.linkedin.com/posts/jorge-albarracin-latestprofile_qrbang-gamadynamics-innovation-ugcPost-7542809363791564801-7Ubx/",
-    "channels": [
-      {
-        "devices": [
-          "Web"
-        ],
-        "status": "Available Now",
-        "technical": "Operational",
-        "url": "https://qrbang.gamadynamics.com.au/",
-        "version": ""
-      },
-      {
-        "devices": [
-          "iPhone",
-          "iPad"
-        ],
-        "status": "Coming Soon",
-        "technical": "Waiting for Review",
-        "version": "1.0",
-        "url": ""
-      }
-    ]
-  },
-  {
-    "id": "kookawise",
-    "name": "KookaWise",
-    "division": "Software",
-    "category": "Visual language learning",
-    "problem": "Learn everyday words with pictures",
-    "audience": "Language learners who like short practice sessions",
-    "summary": "Start with a picture, hear the word with a local voice and build it from smaller pieces. Revisit difficult words in short quizzes.",
-    "difference": "Practise English, Spanish, French, German, Portuguese, Italian, Mandarin, Japanese, Hindi and Malayalam. Try the Safari lesson offline once the browser has saved it. Progress stays on this device.",
-    "icon": "/collection/kookawise.png",
-    "images": [
-      {
-        "src": "/collection/kookawise-explore.png",
-        "alt": "KookaWise collections on a phone"
-      },
-      {
-        "src": "/collection/kookawise-card.png",
-        "alt": "Tiger vocabulary card with a Spanish translation and example"
-      },
-      {
-        "src": "/collection/kookawise-quiz.png",
-        "alt": "Choose the animal that matches the word tiger"
-      }
-    ],
-    "platforms": [
-      "Web"
-    ],
-    "requirements": "Modern browser · Spanish interface · local voice for audio",
-    "technical": "Operational",
-    "availability": "Available Now",
-    "approved": true,
-    "price": "Free sample lesson",
-    "model": "Free",
-    "region": "Australia",
-    "currency": "",
-    "minorUnits": [],
-    "conditions": "No payment is required for the Safari lesson. Available voices depend on your device. The browser may clear offline files. Plus sales have yet to open.",
-    "trialDays": null,
-    "site": "https://kookawise.gamadynamics.com.au/",
-    "store": "",
-    "access": "https://kookawise.gamadynamics.com.au/",
-    "action": "Start learning",
-    "signIn": "",
-    "support": "https://kookawise.gamadynamics.com.au/support",
-    "privacy": "https://kookawise.gamadynamics.com.au/privacy",
-    "terms": "https://kookawise.gamadynamics.com.au/terms",
-    "featured": 0,
-    "color": "#4e40db",
-    "version": "1.0",
-    "evidence": "https://kookawise.gamadynamics.com.au/",
-    "checked": "2026-12-30",
-    "video": "",
-    "channels": [
-      {
-        "devices": [
-          "Web"
-        ],
-        "status": "Available Now",
-        "technical": "Operational",
-        "url": "https://kookawise.gamadynamics.com.au/",
-        "version": "1.0"
-      }
-    ]
-  },
-  {
-    "id": "party",
-    "name": "Project Party",
-    "division": "Games",
-    "category": "Multiplayer party games",
-    "problem": "Turn the TV into a game show",
-    "audience": "Groups of 2–12 adults playing together",
-    "summary": "Play 21 party games on a shared TV. Each player joins on their phone to draw, act or guess.",
-    "difference": "Watch the scores change on TV and see who makes the podium at the Party Awards. Standard uses preset characters. Premium includes one optional AI portrait attempt per guest.",
-    "icon": "/collection/party.svg",
-    "images": [
-      {
-        "src": "/collection/party-show.webp",
-        "alt": "The Project Party cast on the shared screen"
-      },
-      {
-        "src": "/collection/party2.jpg",
-        "alt": "Two players face off in a mime round"
-      },
-      {
-        "src": "/collection/party3.jpg",
-        "alt": "The sketch round podium"
-      },
-      {
-        "src": "/collection/party4.jpg",
-        "alt": "Party awards for the group"
-      }
-    ],
-    "platforms": [
-      "Web"
-    ],
-    "requirements": "Web · TV & phones · 2–12 players · 18+",
-    "technical": "Operational",
-    "availability": "Available Now",
-    "approved": true,
-    "price": "3 games free · Standard A$14.90 or Premium A$19.90",
-    "model": "12-hour event pass",
-    "region": "Eligible locations including Australia",
-    "currency": "AUD",
-    "minorUnits": [
-      1490,
-      1990
-    ],
-    "conditions": "No payment needed for the free games. One Party Pass covers the group for 12 hours from activation, including pauses. No subscription. Game and Premium availability depend on location.",
-    "trialDays": null,
-    "site": "https://party.gamadynamics.com.au/",
-    "store": "",
-    "access": "https://party.gamadynamics.com.au/",
-    "action": "Play 3 games free",
-    "signIn": "",
-    "support": "mailto:support@gamadynamics.com.au",
-    "privacy": "https://party.gamadynamics.com.au/terms",
-    "terms": "https://party.gamadynamics.com.au/terms",
-    "featured": 2,
-    "color": "#9228c5",
-    "version": "",
-    "evidence": "https://party.gamadynamics.com.au/terms",
-    "checked": "2026-12-28",
-    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7543114320763731968/",
-    "channels": [
-      {
-        "devices": [
-          "Web"
-        ],
-        "status": "Available Now",
-        "technical": "Operational",
-        "url": "https://party.gamadynamics.com.au/",
-        "version": ""
-      }
-    ]
-  },
-  {
-    "id": "gamatimescope",
-    "name": "GAMA TimeScope",
-    "division": "Software",
-    "category": "Mac app usage",
-    "problem": "See time by Mac app",
-    "audience": "Mac users reviewing their own day",
-    "summary": "See which Mac apps took up your day, session by session.",
-    "difference": "Inspect individual sessions behind totals in a Mac menu-bar app. Activity stays on your Mac.",
-    "icon": "/collection/gamatimescope.jpg",
-    "images": [
-      {
-        "src": "/collection/gamatimescope1.jpg",
-        "alt": "GAMA TimeScope · Summary"
-      },
-      {
-        "src": "/collection/gamatimescope2.jpg",
-        "alt": "GAMA TimeScope · Timeline"
-      },
-      {
-        "src": "/collection/gamatimescope3.jpg",
-        "alt": "GAMA TimeScope · Activity Journal"
-      }
-    ],
-    "platforms": [
-      "Mac"
-    ],
-    "requirements": "Mac · macOS 14+",
-    "technical": "Published",
-    "availability": "Available Now",
-    "approved": true,
-    "price": "Free",
-    "model": "Free",
-    "region": "Australia",
-    "currency": "",
-    "minorUnits": [],
-    "conditions": "Free app. No account needed.",
-    "trialDays": null,
-    "site": "https://timescope.gamadynamics.com.au/",
-    "store": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
-    "access": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
-    "action": "Mac App Store",
-    "signIn": "",
-    "support": "https://timescope.gamadynamics.com.au/support/",
-    "privacy": "https://timescope.gamadynamics.com.au/privacy/",
-    "terms": "https://timescope.gamadynamics.com.au/terms/",
-    "featured": 0,
-    "color": "#3851c7",
-    "version": "1.0.0",
-    "evidence": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
-    "checked": "2026-12-28",
-    "video": "",
-    "channels": [
-      {
-        "devices": [
-          "Mac"
-        ],
-        "status": "Available Now",
-        "technical": "Published",
-        "url": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
-        "version": "1.0.0"
       }
     ]
   },
@@ -537,8 +808,8 @@
     "color": "#99611d",
     "version": "2.2.1",
     "evidence": "https://apps.apple.com/au/app/memoirechoes/id6792436890",
-    "checked": "2026-12-28",
-    "video": "https://www.linkedin.com/posts/jorge-albarracin-latestprofile_memoirechoes-gamadynamics-familyhistory-ugcPost-7542871246200320000-la_w/",
+    "checked": "2026-12-31",
+    "video": "https://www.linkedin.com/feed/update/urn:li:activity:7542871289133465600/",
     "channels": [
       {
         "devices": [
@@ -549,6 +820,70 @@
         "technical": "Published",
         "url": "https://apps.apple.com/au/app/memoirechoes/id6792436890",
         "version": "2.2.1"
+      }
+    ]
+  },
+  {
+    "id": "gamatimescope",
+    "name": "GAMA TimeScope",
+    "division": "Software",
+    "category": "Mac app usage",
+    "problem": "See time by Mac app",
+    "audience": "Mac users reviewing their own day",
+    "summary": "See which Mac apps took up your day, session by session.",
+    "difference": "Inspect individual sessions behind totals in a Mac menu-bar app. Activity stays on your Mac.",
+    "icon": "/collection/gamatimescope.jpg",
+    "images": [
+      {
+        "src": "/collection/gamatimescope1.jpg",
+        "alt": "GAMA TimeScope · Summary"
+      },
+      {
+        "src": "/collection/gamatimescope2.jpg",
+        "alt": "GAMA TimeScope · Timeline"
+      },
+      {
+        "src": "/collection/gamatimescope3.jpg",
+        "alt": "GAMA TimeScope · Activity Journal"
+      }
+    ],
+    "platforms": [
+      "Mac"
+    ],
+    "requirements": "Mac · macOS 14+",
+    "technical": "Published",
+    "availability": "Available Now",
+    "approved": true,
+    "price": "Free",
+    "model": "Free",
+    "region": "Australia",
+    "currency": "",
+    "minorUnits": [],
+    "conditions": "Free app. No account needed.",
+    "trialDays": null,
+    "site": "https://timescope.gamadynamics.com.au/",
+    "store": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
+    "access": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
+    "action": "Mac App Store",
+    "signIn": "",
+    "support": "https://timescope.gamadynamics.com.au/support/",
+    "privacy": "https://timescope.gamadynamics.com.au/privacy/",
+    "terms": "https://timescope.gamadynamics.com.au/terms/",
+    "featured": 0,
+    "color": "#3851c7",
+    "version": "1.0.0",
+    "evidence": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
+    "checked": "2026-12-31",
+    "video": "",
+    "channels": [
+      {
+        "devices": [
+          "Mac"
+        ],
+        "status": "Available Now",
+        "technical": "Published",
+        "url": "https://apps.apple.com/au/app/gama-timescope/id6822109552",
+        "version": "1.0.0"
       }
     ]
   },
@@ -604,7 +939,7 @@
     "color": "#007489",
     "version": "1.0",
     "evidence": "https://apps.apple.com/au/app/simply-projects/id6829217756",
-    "checked": "2026-12-28",
+    "checked": "2026-12-31",
     "video": "",
     "channels": [
       {
@@ -671,7 +1006,7 @@
     "color": "#bb416d",
     "version": "1.0",
     "evidence": "https://apps.apple.com/au/app/tara-timed-intake-assistant/id6819933946",
-    "checked": "2026-12-28",
+    "checked": "2026-12-31",
     "video": "",
     "channels": [
       {
@@ -737,7 +1072,7 @@
     "color": "#aa5119",
     "version": "1.0",
     "evidence": "https://apps.apple.com/au/app/dunnymaster/id6819902112",
-    "checked": "2026-12-28",
+    "checked": "2026-12-31",
     "video": "",
     "channels": [
       {
@@ -751,176 +1086,6 @@
         "version": "1.0"
       }
     ]
-  },
-  {
-    "id": "wings",
-    "name": "Parachute: Earn Your Wings",
-    "division": "Games",
-    "category": "Skydiving simulation",
-    "problem": "Practise your jump",
-    "audience": "Players who enjoy flight and timing challenges",
-    "summary": "Watch for the green light, jump from the aircraft and steer your canopy towards the landing zone.",
-    "difference": "Earn your wings in five qualifying jumps. Keep a separate career for each of six national profiles, or direct a simulated drop as Jumpmaster with the full game and training.",
-    "icon": "/games/parachute/icon.png",
-    "images": [
-      {
-        "src": "/collection/airborne-school.jpg",
-        "alt": "Airborne School and the qualification path"
-      },
-      {
-        "src": "/collection/airborne-freefall.jpg",
-        "alt": "Steering in freefall above a valley"
-      },
-      {
-        "src": "/collection/airborne-flight.jpg",
-        "alt": "Guiding an open canopy over fields"
-      }
-    ],
-    "platforms": [
-      "iPhone",
-      "iPad"
-    ],
-    "requirements": "iPhone & iPad",
-    "technical": "Waiting for Review",
-    "availability": "Coming Soon",
-    "approved": true,
-    "price": "Planned for Australia · Free basic jumps, optional A$9.99 full unlock.",
-    "model": "Planned free play and one-time unlock",
-    "region": "Australia · planned",
-    "currency": "AUD",
-    "minorUnits": [],
-    "conditions": "Complete Basic Airborne School, make unlimited basic jumps and try a short freefall preview for free. The one-time unlock adds full freefall and advanced scenarios as you qualify.",
-    "trialDays": null,
-    "site": "https://gamadynamics.com.au/games/parachute",
-    "store": "",
-    "access": "",
-    "action": "",
-    "signIn": "",
-    "support": "https://gamadynamics.com.au/games/parachute/support",
-    "privacy": "https://gamadynamics.com.au/games/parachute/privacy",
-    "terms": "",
-    "featured": 0,
-    "color": "#1678cc",
-    "version": "1.0.0",
-    "evidence": "https://gamadynamics.com.au/games/parachute",
-    "checked": "2026-12-28",
-    "video": "https://www.linkedin.com/posts/jorge-albarracin-latestprofile_gamadynamics-gamagamesdivision-parachuteearnyourwings-ugcPost-7542818033900384256-8dVk/",
-    "channels": [
-      {
-        "devices": [
-          "iPhone",
-          "iPad"
-        ],
-        "status": "Coming Soon",
-        "technical": "Waiting for Review",
-        "url": "",
-        "version": "1.0.0"
-      },
-      {
-        "devices": [
-          "Web",
-          "PWA"
-        ],
-        "status": "Available Now",
-        "technical": "Operational",
-        "url": "https://gamadynamics.com.au/games/parachute/play",
-        "version": "1.0.0",
-        "web": {
-          "sku": "parachute_web_full",
-          "amount": 999,
-          "currency": "AUD",
-          "price": "AUD 9.99",
-          "sales": true,
-          "demo": true,
-          "base": "/games/parachute/play",
-          "classification": {
-            "mark": "",
-            "advice": ""
-          },
-          "terms": ""
-        }
-      }
-    ],
-    "plannedCents": 999,
-    "poster": {
-      "src": "/collection/wings3.jpg",
-      "alt": "Descent over the fields"
-    }
-  },
-  {
-    "id": "rocket",
-    "name": "Aussie Rocket Bloke",
-    "division": "Games",
-    "category": "Comedy adventure",
-    "problem": "Explore Mock City at your own pace",
-    "audience": "Players who enjoy open-ended flight and arcade challenges",
-    "summary": "Glide over Mock City, chase the Golden Ibis and ride an inflatable duck across the harbour.",
-    "difference": "Switch between wings, rockets and a parachute. Take on street missions or stop for an arcade challenge while a meteor approaches the city.",
-    "icon": "/collection/rocket.webp",
-    "images": [
-      {
-        "src": "/games/aussie-rocket-bloke/Duck.jpg",
-        "alt": "Skimming the harbour on the Duck Ski"
-      },
-      {
-        "src": "/games/aussie-rocket-bloke/Live.jpg",
-        "alt": "A mission in Mock City"
-      },
-      {
-        "src": "/games/aussie-rocket-bloke/Flight.png",
-        "alt": "Gliding over Mock City towards the harbour at sunset"
-      },
-      {
-        "src": "/games/aussie-rocket-bloke/Level.jpg",
-        "alt": "An arcade challenge in Mock City"
-      }
-    ],
-    "platforms": [
-      "iPhone",
-      "iPad"
-    ],
-    "requirements": "iPhone & iPad · iOS/iPadOS 18+",
-    "technical": "Waiting for Review",
-    "availability": "Coming Soon",
-    "approved": true,
-    "price": "Planned for Australia · 7 days free, then an optional A$4.99 full unlock.",
-    "model": "Planned trial and one-time unlock",
-    "region": "Australia · planned",
-    "currency": "AUD",
-    "minorUnits": [],
-    "conditions": "Activate the trial through Apple. Play pauses after seven days. There is no automatic charge.",
-    "trialDays": 7,
-    "site": "https://gamadynamics.com.au/games/aussie-rocket-bloke",
-    "store": "",
-    "access": "",
-    "action": "",
-    "signIn": "",
-    "support": "https://gamadynamics.com.au/games/aussie-rocket-bloke/support",
-    "privacy": "https://gamadynamics.com.au/games/aussie-rocket-bloke/privacy",
-    "terms": "https://gamadynamics.com.au/games/aussie-rocket-bloke/terms",
-    "featured": 0,
-    "color": "#bd420c",
-    "version": "1.0.0",
-    "evidence": "https://gamadynamics.com.au/games/aussie-rocket-bloke",
-    "checked": "2026-12-28",
-    "video": "",
-    "channels": [
-      {
-        "devices": [
-          "iPhone",
-          "iPad"
-        ],
-        "status": "Coming Soon",
-        "technical": "Waiting for Review",
-        "url": "",
-        "version": "1.0.0"
-      }
-    ],
-    "plannedCents": 499,
-    "poster": {
-      "src": "/games/aussie-rocket-bloke/Flight.png",
-      "alt": "Gliding over Mock City towards the harbour at sunset"
-    }
   },
   {
     "id": "teams",
@@ -954,7 +1119,7 @@
     "region": "Web",
     "currency": "",
     "minorUnits": [],
-    "conditions": "Free for existing businesses and invited employees. No trial, subscription or credit card. New business registration is closed.",
+    "conditions": "Free for existing businesses and invited employees. Try the temporary demo from the sign-in page. New business registration is closed.",
     "trialDays": null,
     "site": "https://gamadynamics.com.au/software/teams",
     "store": "",
@@ -968,7 +1133,7 @@
     "color": "#06689a",
     "version": "",
     "evidence": "https://gamateams.gamadynamics.com.au",
-    "checked": "2026-12-28",
+    "checked": "2026-12-31",
     "video": "",
     "channels": [
       {

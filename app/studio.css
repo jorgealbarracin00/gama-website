@@ -1,0 +1,144 @@
+/* Storefront. The original specimen capsules live in the lab. */
+.market { --wash:#fafaf7; --ink:#101d38; --blue:#2345bf; --hue:#2646db }
+.market .mast {border-color:#e0e4ed}
+.market .launch { background:#fff6df; overflow:hidden; isolation:isolate }
+.launch .wrap { display:grid; grid-template-columns:52% 48%; align-items:center }
+.launch .intro { padding:clamp(50px,5.2vw,82px) 0; position:relative; z-index:1 }
+.eyebrow,.kind,.studies strong {
+  display:flex; align-items:center; gap:10px; font:800 .78rem/1.3 DM,sans-serif;
+  letter-spacing:.105em; text-transform:uppercase;
+}
+.eyebrow {color:#293ea7; margin-bottom:22px}
+.eyebrow:before {content:""; width:19px; height:19px; background:#ed581b; clip-path:polygon(40% 0,60% 0,60% 26%,82% 8%,95% 23%,72% 42%,100% 42%,100% 61%,72% 61%,94% 81%,80% 95%,60% 73%,60% 100%,40% 100%,40% 74%,18% 95%,5% 80%,27% 61%,0 61%,0 42%,28% 42%,6% 22%,19% 9%,40% 27%)}
+.launch h1,.arcade-intro h1 {
+  font:900 clamp(3.1rem,6.15vw,5.6rem)/.99 DM,Arial,sans-serif;
+  letter-spacing:-.076em;
+}
+.launch h1 em {font-style:normal;color:#2949da}
+.market .intro p,.market .arcade-intro p {max-width:42ch; font-size:clamp(1.1rem,1.4vw,1.29rem); margin:22px 0 28px}
+.launch .resource {gap:12px}
+.market .launch a,.market .arcade-intro .go {min-height:54px; font-size:1.02rem; padding:15px 25px}
+.market .launch .go {background:#2442cd; box-shadow:0 4px 0 #0b226e}
+.market .game-button {display:inline-flex; gap:14px; background:#fffdfa; border:2px solid #171e39; color:#171e39; border-radius:50px; box-shadow:0 4px 0 #171e39}
+.market .launch a:hover {transform:translateY(-2px);text-decoration:none}
+.orbit {position:relative; height:100%; display:grid; place-items:center}
+.orbit:before,.orbit:after,.orbit i {content:""; position:absolute; border-radius:50%;pointer-events:none}
+.orbit:before {width:76%; aspect-ratio:1; background:#ffcb43; transform:translate(4%,-1%)}
+.orbit:after,.orbit i:first-child {width:125%; height:54%;border:2px solid #e3a633;transform:rotate(-24deg)}
+.orbit i:first-child {width:108%; height:90%;border-style:dashed; transform:rotate(-42deg);border-color:#fab844}
+.orbit i:nth-child(2){width:15px; height:15px; left:1%; top:72%; background:#6845ed; box-shadow:38px -245px 0 2px #ff7542}
+.orbit img {position:relative; z-index:1; width:118%; max-width:none; height:auto; transform:rotate(-4deg); filter:drop-shadow(0 18px 15px #97330c26)}
+.market .block,.market #inventory .block {padding-block:clamp(36px,4vw,60px)}
+.market .grid-offers,.market .studies,.market .arcade-list {gap:24px;align-items:stretch}
+.market .section-head {margin-bottom:24px}
+.market .release,.studies article {
+  min-width:0;display:flex;flex-direction:column; background:white;
+  border:1px solid #dfe3e8;border-radius:24px;box-shadow:0 5px 0 #172d4b08;
+}
+.product-art {position:relative;isolation:isolate; overflow:hidden; width:100%; aspect-ratio:2.04; display:flex;align-items:center;justify-content:center; gap:3.5%; border-radius:23px 23px 0 0;
+  background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--hue) 52%,white),transparent 70%),color-mix(in srgb,var(--hue) 88%,#151739)}
+.product-art .stamp {position:absolute; bottom:12px; left:16px;width:14%; max-width:58px; height:auto;aspect-ratio:1;object-fit:contain;border-radius:24%;background:white;box-shadow:0 3px 10px #14243c55; z-index:2}
+.scene {width:100%;height:100%;object-fit:cover}
+.device {flex:none; height:107%;width:25%;object-fit:cover;object-position:top; border:3px solid #141a2e; border-radius:13px; transform:translateY(18%) rotate(-8deg);box-shadow:0 8px 16px #0509244f}
+.device:nth-child(2){height:121%;width:29%; transform:translateY(15%);z-index:1}
+.device:nth-child(3){transform:translateY(18%) rotate(8deg)}
+.art-qr {background:linear-gradient(115deg,#6827ef,#c083fc)}
+.art-fixdocket {background:#055451}
+.art-wings .scene {object-position:50% 47%}
+.art-fixdocket .scene {object-position:50% 48%}
+.art-dunnymaster {background:linear-gradient(130deg,#0b1f37,#21647b)}
+.art-tara {background:linear-gradient(135deg,#ffbfd6,#a389ed)}
+:is(.art-qr,.art-cash,.art-gamatimescope) .scene {width:82%; height:100%;transform:rotate(-4deg) translateY(10%);object-position:top;border-radius:10px;box-shadow:0 4px 20px #19113c52}
+.art-kookawise .device {object-position:top center}
+.product-copy {display:flex;flex-direction:column;flex:1;min-width:0;padding:24px 24px 14px}
+.market .kind{font-size:.72rem;color:color-mix(in srgb,var(--hue) 75%,#0d2044)}
+.kind:before {content:"";width:9px;height:9px;flex-shrink:0;border-radius:50%;background:var(--hue)}
+.market .product-copy h3,#inventory .product-copy h3 {margin:9px 0; font-size:clamp(1.6rem,2vw,1.92rem)}
+.release .cost {padding-block:16px; gap:6px}
+.release .cost strong {font-weight:800;line-height:1.45}
+.market .release .handoff {gap:10px}
+.market .release :is(.go,.store) {font-size:.96rem;padding:12px 17px}
+.market .store {min-height:46px;border-radius:30px; border:1px solid #c2ceda; color:#172542; display:inline-flex;align-items:center}
+.market .release .extras {display:flex;gap:5px 16px;flex-wrap:wrap;font-size:.9rem}
+.market .extras:not(:empty){margin-top:16px}
+.market .release .proof {margin-top:12px;border-top:1px solid #e4e8ee}
+.market .release .proof summary {padding-left:0;justify-content:space-between}
+.market .proof section {border:0}
+.market .proof .resource {font-size:.91rem;gap:12px 16px;margin-bottom:12px}
+.market .release .proof h3 {font-size:1.24rem}
+.screens:is(.tinkerturns,.fixdocket,.gamatimescope) a {flex:1 1 45%}
+.screens.tinkerturns img {max-height:165px; object-fit:contain}
+.market .caption {margin:-9px 0 24px}
+.films,.studies {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.market .films a {padding:14px; display:flex;align-items:center; gap:12px; background:white; border-radius:15px; color:#101e38; border:1px solid #dce1eb; line-height:1.2}
+.market .films a:hover {border-color:#3854e8}
+.films b {margin-left:auto;color:var(--blue)}
+.films img,.id-icon {width:42px;flex:none;aspect-ratio:1;border-radius:10px;object-fit:contain}
+.id-icon {display:grid;place-items:center;color:white;background:#184158}
+.studies,.market .experiment {grid-template-columns:repeat(3,minmax(0,1fr))}
+.studies article {overflow:hidden; background:#122441; color:#fff}
+.studies img {width:100%;aspect-ratio:1.94; object-fit:contain; background:#09182c}
+.studies strong {color:#ffd469;padding:21px 22px 0}
+.studies strong:before {content:"";height:14px;width:10px; border-inline:4px solid}
+.studies h3 {margin:12px 22px}
+.market .studies p {margin:0 22px 24px;color:#e0e6fa}
+.shift-icon {margin-bottom:14px;border-radius:15px}
+.market .arcade-intro {background:#060710;color:white;overflow:hidden}
+.arcade-intro .wrap {position:relative;display:grid;grid-template-columns:45% 55%;align-items:center;min-height:430px}
+.arcade-intro .wrap > div {position:relative;z-index:1;padding:44px 0}
+.arcade-intro .wrap > img {position:absolute; right:-14%; width:80%;height:100%;object-fit:cover;object-position:67% 40%;mask-image:linear-gradient(to right,transparent,black 40%)}
+.market .arcade-intro .games-logo {width:260px; max-width:76%; margin:0 0 22px}
+.arcade-intro h1 {font-size:clamp(3.1rem,5.5vw,4.55rem)}
+.market .arcade-intro p {color:#e5e9fd;font-size:1.1rem; max-width:37ch}
+.market .arcade-intro a {color:white}
+.market .arcade-intro .go {background:#ffc441;color:#102032}
+.arcade-list {display:grid;grid-template-columns:1fr}
+.market .arcade {flex-direction:row;align-items:stretch}
+.arcade .product-art {width:48%;aspect-ratio:auto; border-radius:23px 0 0 23px}
+.arcade .scene {position:absolute; inset:0}
+.arcade .product-copy {padding:clamp(24px,3vw,44px)}
+.market .arcade h3 {font-size:clamp(2rem,3.1vw,2.85rem)}
+.arcade .product-copy > p + p {margin-top:9px}
+.arcade .distinction {display:none}
+.arcade .device {height:auto;aspect-ratio:.46;align-self:center;transform:rotate(-7deg)}
+.arcade .device:nth-child(2){transform:scale(1.15)}
+.arcade .device:nth-child(3){transform:rotate(7deg)}
+.arcade .art-tinkerturns .scene {object-position:68% 50%}
+.arcade .art-rocket .scene {object-position:52% 50%}
+.arcade:has(.proof[open]) .product-art {position:sticky;top:16px;align-self:flex-start;height:435px}
+@media(max-width:1050px) {
+  .market .films {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market .studies,.market .experiment {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market .grid-offers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arcade-intro .wrap {grid-template-columns:56% 44%}
+  .arcade-intro .wrap > img {right:-22%}
+  .arcade .product-art {width:40%}
+}
+@media(max-width:760px) {
+  .launch .wrap,.market .studies,.market .experiment,.market .grid-offers {grid-template-columns:minmax(0,1fr)}
+  .launch .intro {padding:38px 0 0}
+  .launch h1 {font-size:11.6vw}
+  .eyebrow {font-size:.69rem;margin:0 0 18px}
+  .market .intro p {font-size:1.075rem; margin:18px 0}
+  .market .launch a {font-size:.94rem; padding:13px 17px;min-height:50px}
+  .orbit {margin:32px auto 32px; width:94%; height:auto;max-width:430px}
+  .orbit img {width:100%}
+  .orbit i:nth-child(2){box-shadow:24px -128px 0 #f87844}
+  .arcade-intro .wrap {display:flex; flex-direction:column; align-items:flex-start}
+  .arcade-intro .wrap > img {order:1; width:110%; max-width:none;left:-5%; position:relative; height:auto; mask-image:linear-gradient(transparent,black 25%)}
+  .arcade-intro .wrap > div {padding:26px 0 0}
+  .market .arcade-intro .games-logo {width:208px; margin-bottom:13px}
+  .market .arcade-intro a.go {font-size:.94rem; padding:11px 16px;min-height:46px}
+  .market .arcade {flex-direction:column}
+  .market .arcade .product-art,.market .arcade:has(.proof[open]) .product-art {width:100%;height:auto;aspect-ratio:1.8;border-radius:23px 23px 0 0;position:relative;top:auto}
+  .market .arcade .product-copy {padding:22px 22px 10px}
+  .arcade .device {height:86%;object-position:top;aspect-ratio:auto}
+  .market .films {grid-template-columns:1fr}
+  .market .filters button {padding-inline:13px}
+}
+
+.market .lab-stop {margin-bottom:48px}
+.lab-stop img {width:100%;height:auto;border-radius:16px}
+.market .grid-offers:has(.proof[open]) {align-items:start}
+.market .release .proof[open] h3 {font-size:1.22rem}
+.market .grid-offers .release:target {outline:3px solid var(--hue);outline-offset:4px}

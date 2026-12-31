@@ -49,3 +49,12 @@
 .web h2{font-size:1.65rem;margin:.25em 0}
 .web .links{flex-wrap:wrap;gap:.9em 1.2em;margin:1.25rem 0}
 .web .links .purchase{padding:.65em 1em;border-radius:.4em;background:var(--gold);color:#101914}
+
+.game article.privacy {margin-inline:auto}
+.game article.privacy h1 {
+  font-size:clamp(2.5rem,5vw,4.4rem); border-bottom:4px solid var(--gold);
+  background:linear-gradient(90deg,#121e16fa,#121e165e),url(/collection/skydive.webp) center 52%/cover;
+  padding:clamp(32px,6vw,70px) 6%;
+}
+.game article.privacy h2 { color:var(--gold) }
+.game .cover .apple { display:inline-flex; padding:.8em 1.3em; background:var(--gold);color:#101914; border-radius:8px;font-weight:700 }

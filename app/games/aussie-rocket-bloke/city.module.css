@@ -21,3 +21,13 @@
 .city summary{padding:18px 0;font-weight:750;cursor:pointer;color:var(--sea)}
 .city aside{font-size:.95rem;border-top:1px solid #345262;padding-top:24px}
 @media(max-width:870px){.city header,.city section{grid-template-columns:1fr;gap:28px}.city h1{font-size:clamp(2.4rem,10vw,4.6rem)}.city nav div{font-size:.92rem}}
+
+.city header a + a { margin: 8px; color: var(--sea); background: transparent; text-decoration: underline }
+.city header a + a:hover { color:var(--sun); background:transparent }
+.city header p a { background:none; color:var(--sea); padding:6px 0; text-decoration:underline }
+.city header p a:hover { background:none;color:white }
+.city article.privacy h1 {
+  background:linear-gradient(90deg,#031721ee,#03172198),url(/games/aussie-rocket-bloke/flight-wide.webp) 55% 56%/cover;
+  padding:clamp(32px,6vw,70px) 6%; border-radius:22px; font-size:clamp(2.5rem,5vw,4.4rem);
+}
+.city article.privacy h2 { color:var(--sea) }
